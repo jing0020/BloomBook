@@ -88,6 +88,8 @@ export class MemStorage implements IStorage {
         ...product,
         id,
         createdAt: new Date(),
+        stock: product.stock || 0,
+        images: product.images || [],
       };
       this.products.set(id, fullProduct);
     });
@@ -116,6 +118,8 @@ export class MemStorage implements IStorage {
       ...insertProduct,
       id,
       createdAt: new Date(),
+      stock: insertProduct.stock || 0,
+      images: insertProduct.images || [],
     };
     this.products.set(id, product);
     return product;
@@ -125,7 +129,12 @@ export class MemStorage implements IStorage {
     const product = this.products.get(id);
     if (!product) return undefined;
     
-    const updatedProduct = { ...product, ...updates };
+    const updatedProduct: Product = { 
+      ...product, 
+      ...updates,
+      stock: updates.stock !== undefined ? updates.stock : product.stock,
+      images: updates.images !== undefined ? updates.images : product.images,
+    };
     this.products.set(id, updatedProduct);
     return updatedProduct;
   }
@@ -161,6 +170,7 @@ export class MemStorage implements IStorage {
       id,
       status: "pending",
       createdAt: new Date(),
+      specialInstructions: insertOrder.specialInstructions || null,
     };
     this.orders.set(id, order);
     
