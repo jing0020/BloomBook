@@ -3,28 +3,16 @@ import { Card, CardContent } from "@/components/ui/card";
 
 const categories = [
   {
-    name: "Indoor Plants",
-    description: "Perfect for your home",
-    image: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300",
-    slug: "indoor"
-  },
-  {
-    name: "Outdoor Flowers", 
-    description: "Beautify your garden",
+    name: "Outdoor Flowers",
+    description: "Beautiful blooms for your garden",
     image: "https://images.unsplash.com/photo-1487700160041-babef9c3cb55?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300",
-    slug: "outdoor"
+    slug: "outdoor flowers"
   },
   {
-    name: "Herbs & Vegetables",
-    description: "Grow your own food", 
-    image: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300",
-    slug: "herbs"
-  },
-  {
-    name: "Garden Supplies",
-    description: "Tools & accessories",
-    image: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300",
-    slug: "supplies"
+    name: "Fruit Plants", 
+    description: "Grow your own delicious fruits",
+    image: "https://images.unsplash.com/photo-1587132976302-c0e4b7abe6a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300",
+    slug: "fruit plants"
   }
 ];
 
@@ -37,7 +25,7 @@ export default function Categories() {
           <p className="text-gray-600 text-lg">Find the perfect plants for your space</p>
         </div>
         
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
           {categories.map((category, index) => (
             <Link key={index} href={`/category/${category.slug}`}>
               <div className="group cursor-pointer">

@@ -33,52 +33,52 @@ export class MemStorage implements IStorage {
   private initializeSampleProducts() {
     const sampleProducts: InsertProduct[] = [
       {
-        name: "Monstera Deliciosa",
-        description: "Large, glossy leaves perfect for bright indoor spaces",
-        price: "45.99",
-        category: "indoor",
-        stock: 12,
-        images: ["https://images.unsplash.com/photo-1463320726281-696a485928c7?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400"]
+        name: "Sunflower Seeds",
+        description: "Bright yellow sunflowers perfect for garden borders",
+        price: "12.99",
+        category: "outdoor flowers",
+        stock: 25,
+        images: ["https://images.unsplash.com/photo-1470509037663-253afd7f0f51?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400"]
       },
       {
         name: "Petunia Hanging Basket",
         description: "Colorful cascading blooms for porches and patios",
         price: "28.99",
-        category: "outdoor",
+        category: "outdoor flowers",
         stock: 8,
         images: ["https://images.unsplash.com/photo-1487700160041-babef9c3cb55?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400"]
       },
       {
-        name: "Fiddle Leaf Fig",
-        description: "Statement plant with large, violin-shaped leaves",
-        price: "89.99",
-        category: "indoor",
-        stock: 5,
-        images: ["https://images.unsplash.com/photo-1416879595882-3373a0480b5b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400"]
-      },
-      {
-        name: "Succulent Collection",
-        description: "Low-maintenance plants perfect for beginners",
-        price: "24.99",
-        category: "indoor",
+        name: "Strawberry Plant",
+        description: "Sweet, juicy strawberries for your garden",
+        price: "18.99",
+        category: "fruit plants",
         stock: 15,
-        images: ["https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400"]
+        images: ["https://images.unsplash.com/photo-1587132976302-c0e4b7abe6a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400"]
       },
       {
-        name: "Herb Garden Starter Kit",
-        description: "Everything you need to start growing fresh herbs",
-        price: "34.99",
-        category: "herbs",
-        stock: 10,
-        images: ["https://images.unsplash.com/photo-1416879595882-3373a0480b5b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400"]
+        name: "Blueberry Bush",
+        description: "Antioxidant-rich berries that grow year after year",
+        price: "35.99",
+        category: "fruit plants",
+        stock: 12,
+        images: ["https://images.unsplash.com/photo-1498579150354-977475b7ea0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400"]
       },
       {
-        name: "Garden Tool Set",
-        description: "Professional quality tools for all your gardening needs",
-        price: "59.99",
-        category: "supplies",
-        stock: 7,
-        images: ["https://images.unsplash.com/photo-1416879595882-3373a0480b5b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400"]
+        name: "Marigold Mix",
+        description: "Vibrant orange and yellow flowers that repel pests",
+        price: "15.99",
+        category: "outdoor flowers",
+        stock: 20,
+        images: ["https://images.unsplash.com/photo-1441974231531-c6227db76b6e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400"]
+      },
+      {
+        name: "Apple Tree Sapling",
+        description: "Young apple tree that will produce fruit in 2-3 years",
+        price: "45.99",
+        category: "fruit plants",
+        stock: 6,
+        images: ["https://images.unsplash.com/photo-1570197788417-0e82375c9371?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400"]
       }
     ];
 

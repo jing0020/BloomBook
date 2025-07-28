@@ -313,10 +313,8 @@ export default function Admin() {
                             </SelectTrigger>
                           </FormControl>
                           <SelectContent>
-                            <SelectItem value="indoor">Indoor Plants</SelectItem>
-                            <SelectItem value="outdoor">Outdoor Flowers</SelectItem>
-                            <SelectItem value="herbs">Herbs & Vegetables</SelectItem>
-                            <SelectItem value="supplies">Garden Supplies</SelectItem>
+                            <SelectItem value="outdoor flowers">Outdoor Flowers</SelectItem>
+                            <SelectItem value="fruit plants">Fruit Plants</SelectItem>
                           </SelectContent>
                         </Select>
                         <FormMessage />
