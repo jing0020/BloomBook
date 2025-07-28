@@ -3,24 +3,30 @@ import { useQuery, useMutation } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Link } from "wouter";
-import { ArrowLeft, Upload, Trash2, Edit } from "lucide-react";
+import { ArrowLeft, Upload, Trash2, Edit, Calendar, Package, ShoppingBag } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Badge } from "@/components/ui/badge";
 import { insertProductSchema } from "@shared/schema";
 import type { Product, InsertProduct, Order } from "@shared/schema";
 import { apiRequest } from "@/lib/queryClient";
 import { queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
+import OrderDetailsModal from "@/components/order-details-modal";
+import PickupCalendar from "@/components/pickup-calendar";
+import { format } from "date-fns";
 
 export default function Admin() {
   const { toast } = useToast();
   const [imageUrls, setImageUrls] = useState<string[]>([]);
   const [isUploading, setIsUploading] = useState(false);
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
+  const [activeTab, setActiveTab] = useState("products");
   
   const { data: products, isLoading } = useQuery<Product[]>({
     queryKey: ["/api/products"],
@@ -211,7 +217,24 @@ export default function Admin() {
       </header>
 
       <div className="container mx-auto px-4 py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+          <TabsList className="grid w-full grid-cols-3">
+            <TabsTrigger value="products" className="flex items-center gap-2">
+              <Package className="h-4 w-4" />
+              Products
+            </TabsTrigger>
+            <TabsTrigger value="orders" className="flex items-center gap-2">
+              <ShoppingBag className="h-4 w-4" />
+              Orders
+            </TabsTrigger>
+            <TabsTrigger value="calendar" className="flex items-center gap-2">
+              <Calendar className="h-4 w-4" />
+              Calendar
+            </TabsTrigger>
+          </TabsList>
+          
+          <TabsContent value="products" className="space-y-8">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {/* Add Product Form */}
           <Card>
             <CardHeader>
@@ -440,50 +463,56 @@ export default function Admin() {
               )}
             </CardContent>
           </Card>
-        </div>
+            </div>
+          </TabsContent>
 
-        {/* Orders Section */}
-        <Card className="mt-8">
-          <CardHeader>
-            <CardTitle>Recent Orders</CardTitle>
-          </CardHeader>
-          <CardContent>
-            {orders && orders.length > 0 ? (
-              <div className="overflow-x-auto">
-                <table className="w-full">
-                  <thead>
-                    <tr className="border-b">
-                      <th className="text-left p-2">Order ID</th>
-                      <th className="text-left p-2">Customer</th>
-                      <th className="text-left p-2">Items</th>
-                      <th className="text-left p-2">Total</th>
-                      <th className="text-left p-2">Pickup Date</th>
-                      <th className="text-left p-2">Status</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {orders.map((order: any) => (
-                      <tr key={order.id} className="border-b">
-                        <td className="p-2 text-sm">{order.id.slice(0, 8)}...</td>
-                        <td className="p-2">{order.customerName}</td>
-                        <td className="p-2">{order.items.length} items</td>
-                        <td className="p-2">${order.total}</td>
-                        <td className="p-2">{order.pickupDate}</td>
-                        <td className="p-2">
-                          <span className="px-2 py-1 bg-yellow-100 text-yellow-800 text-xs rounded">
-                            {order.status}
-                          </span>
-                        </td>
-                      </tr>
+          <TabsContent value="orders" className="space-y-6">
+            <Card>
+              <CardHeader>
+                <CardTitle>Recent Orders</CardTitle>
+              </CardHeader>
+              <CardContent>
+                {orders && orders.length > 0 ? (
+                  <div className="space-y-4">
+                    {orders.map((order) => (
+                      <div key={order.id} className="flex items-center justify-between p-4 border rounded-lg">
+                        <div className="flex-1">
+                          <div className="flex items-center gap-3 mb-2">
+                            <h4 className="font-medium">{order.customerName}</h4>
+                            <Badge className={`${
+                              order.status === 'pending' ? 'bg-yellow-100 text-yellow-800' :
+                              order.status === 'confirmed' ? 'bg-blue-100 text-blue-800' :
+                              order.status === 'ready' ? 'bg-purple-100 text-purple-800' :
+                              order.status === 'completed' ? 'bg-green-100 text-green-800' :
+                              'bg-red-100 text-red-800'
+                            }`}>
+                              {order.status.charAt(0).toUpperCase() + order.status.slice(1)}
+                            </Badge>
+                          </div>
+                          <div className="text-sm text-gray-600 space-y-1">
+                            <p>Email: {order.customerEmail}</p>
+                            <p>Phone: {order.customerPhone}</p>
+                            <p>Pickup: {format(new Date(order.pickupDate), "MMM dd, yyyy")} at {order.pickupTime}</p>
+                            <p className="font-medium">Total: ${order.total}</p>
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <OrderDetailsModal order={order} />
+                        </div>
+                      </div>
                     ))}
-                  </tbody>
-                </table>
-              </div>
-            ) : (
-              <p className="text-gray-500">No orders yet.</p>
-            )}
-          </CardContent>
-        </Card>
+                  </div>
+                ) : (
+                  <p className="text-gray-500 text-center py-8">No orders yet</p>
+                )}
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          <TabsContent value="calendar" className="space-y-6">
+            <PickupCalendar />
+          </TabsContent>
+        </Tabs>
       </div>
     </div>
   );

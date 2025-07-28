@@ -1,0 +1,112 @@
+import { MailService } from '@sendgrid/mail';
+
+const mailService = new MailService();
+const apiKey = process.env.SENDGRID_API_KEY;
+
+if (!apiKey) {
+  console.warn("SENDGRID_API_KEY environment variable not set. Email notifications will be disabled.");
+} else {
+  mailService.setApiKey(apiKey);
+}
+
+interface EmailParams {
+  to: string;
+  from: string;
+  subject: string;
+  text?: string;
+  html?: string;
+}
+
+export async function sendEmail(params: EmailParams): Promise<boolean> {
+  if (!process.env.SENDGRID_API_KEY) {
+    console.log(`Email notification would be sent to ${params.to}: ${params.subject}`);
+    return false;
+  }
+
+  try {
+    await mailService.send({
+      to: params.to,
+      from: params.from,
+      subject: params.subject,
+      text: params.text,
+      html: params.html,
+    });
+    console.log(`Email sent successfully to ${params.to}`);
+    return true;
+  } catch (error) {
+    console.error('SendGrid email error:', error);
+    return false;
+  }
+}
+
+export function generateOrderConfirmationEmail(order: any): EmailParams {
+  const html = `
+    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+      <h2 style="color: #2563eb;">Order Confirmation - Nursery</h2>
+      
+      <p>Dear ${order.customerName},</p>
+      
+      <p>Thank you for your order! We're excited to help you grow your garden.</p>
+      
+      <h3>Order Details:</h3>
+      <ul>
+        ${order.items.map((item: any) => `
+          <li>${item.name} - Quantity: ${item.quantity} - $${(parseFloat(item.price) * item.quantity).toFixed(2)}</li>
+        `).join('')}
+      </ul>
+      
+      <p><strong>Total: $${order.total}</strong></p>
+      
+      <h3>Pickup Information:</h3>
+      <p>
+        <strong>Date:</strong> ${new Date(order.pickupDate).toLocaleDateString()}<br>
+        <strong>Time:</strong> ${order.pickupTime}<br>
+        <strong>Location:</strong> Green Thumb Nursery, 123 Garden Lane
+      </p>
+      
+      ${order.notes ? `<p><strong>Special Instructions:</strong> ${order.notes}</p>` : ''}
+      
+      <p>We'll send you updates as we prepare your order. Please bring a valid ID when picking up your plants.</p>
+      
+      <p>If you have any questions, feel free to contact us.</p>
+      
+      <p>Happy gardening!<br>
+      The Green Thumb Nursery Team</p>
+    </div>
+  `;
+
+  const text = `
+Order Confirmation - Nursery
+
+Dear ${order.customerName},
+
+Thank you for your order! We're excited to help you grow your garden.
+
+Order Details:
+${order.items.map((item: any) => `${item.name} - Quantity: ${item.quantity} - $${(parseFloat(item.price) * item.quantity).toFixed(2)}`).join('\n')}
+
+Total: $${order.total}
+
+Pickup Information:
+Date: ${new Date(order.pickupDate).toLocaleDateString()}
+Time: ${order.pickupTime}
+Location: Green Thumb Nursery, 123 Garden Lane
+
+${order.notes ? `Special Instructions: ${order.notes}` : ''}
+
+We'll send you updates as we prepare your order. Please bring a valid ID when picking up your plants.
+
+If you have any questions, feel free to contact us.
+
+Happy gardening!
+The Green Thumb Nursery Team
+  `;
+
+  return {
+    to: order.customerEmail,
+    from: 'noreply@nursery.com', // You should use a verified sender email
+    subject: `Order Confirmation - Pickup on ${new Date(order.pickupDate).toLocaleDateString()}`,
+    text,
+    html,
+  };
+}
