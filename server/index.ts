@@ -1,4 +1,6 @@
 import express, { type Request, Response, NextFunction } from "express";
+import path from "path";
+import fs from "fs";
 import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
 
@@ -35,6 +37,9 @@ app.use((req, res, next) => {
 
   next();
 });
+
+// Serve uploaded files
+app.use('/uploads', express.static('uploads'));
 
 (async () => {
   const server = await registerRoutes(app);

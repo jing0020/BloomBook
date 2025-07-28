@@ -19,6 +19,7 @@ import { useToast } from "@/hooks/use-toast";
 export default function Admin() {
   const { toast } = useToast();
   const [imageUrls, setImageUrls] = useState<string[]>([]);
+  const [isUploading, setIsUploading] = useState(false);
   
   const { data: products, isLoading } = useQuery<Product[]>({
     queryKey: ["/api/products"],
@@ -94,6 +95,43 @@ export default function Admin() {
     const url = prompt("Enter image URL:");
     if (url) {
       setImageUrls([...imageUrls, url]);
+    }
+  };
+
+  const handleFileUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    setIsUploading(true);
+    try {
+      const formData = new FormData();
+      formData.append('image', file);
+
+      const response = await fetch('/api/upload', {
+        method: 'POST',
+        body: formData,
+      });
+
+      if (response.ok) {
+        const result = await response.json();
+        setImageUrls([...imageUrls, result.url]);
+        toast({
+          title: "Success",
+          description: "Image uploaded successfully!",
+        });
+      } else {
+        throw new Error('Upload failed');
+      }
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Failed to upload image",
+        variant: "destructive",
+      });
+    } finally {
+      setIsUploading(false);
+      // Reset file input
+      event.target.value = '';
     }
   };
 
@@ -223,16 +261,38 @@ export default function Admin() {
 
                   <div>
                     <label className="text-sm font-medium">Product Images</label>
-                    <div className="mt-2">
-                      <Button 
-                        type="button" 
-                        variant="outline" 
-                        onClick={handleImageUrlAdd}
-                        className="w-full"
-                      >
-                        <Upload className="h-4 w-4 mr-2" />
-                        Add Image URL
-                      </Button>
+                    <div className="mt-2 space-y-2">
+                      <div className="grid grid-cols-2 gap-2">
+                        <div>
+                          <input
+                            type="file"
+                            accept="image/*"
+                            onChange={handleFileUpload}
+                            className="hidden"
+                            id="file-upload"
+                            disabled={isUploading}
+                          />
+                          <Button 
+                            type="button" 
+                            variant="outline" 
+                            onClick={() => document.getElementById('file-upload')?.click()}
+                            className="w-full"
+                            disabled={isUploading}
+                          >
+                            <Upload className="h-4 w-4 mr-2" />
+                            {isUploading ? "Uploading..." : "Upload Image"}
+                          </Button>
+                        </div>
+                        <Button 
+                          type="button" 
+                          variant="outline" 
+                          onClick={handleImageUrlAdd}
+                          className="w-full"
+                        >
+                          <span className="h-4 w-4 mr-2">🔗</span>
+                          Add Image URL
+                        </Button>
+                      </div>
                       {imageUrls.length > 0 && (
                         <div className="mt-4 space-y-2">
                           {imageUrls.map((url, index) => (
