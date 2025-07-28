@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import Home from "@/pages/home";
 import Admin from "@/pages/admin";
 import CategoryPage from "@/pages/category";
+import ProductDetailPage from "@/pages/product-detail";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -14,6 +15,7 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/admin" component={Admin} />
       <Route path="/category/:category" component={CategoryPage} />
+      <Route path="/product/:id" component={ProductDetailPage} />
       <Route component={NotFound} />
     </Switch>
   );

@@ -20,6 +20,7 @@ export default function Admin() {
   const { toast } = useToast();
   const [imageUrls, setImageUrls] = useState<string[]>([]);
   const [isUploading, setIsUploading] = useState(false);
+  const [editingProduct, setEditingProduct] = useState<Product | null>(null);
   
   const { data: products, isLoading } = useQuery<Product[]>({
     queryKey: ["/api/products"],
@@ -84,11 +85,63 @@ export default function Admin() {
     },
   });
 
+  const updateProductMutation = useMutation({
+    mutationFn: async ({ id, data }: { id: string; data: InsertProduct }) => {
+      const response = await apiRequest("PUT", `/api/products/${id}`, data);
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/products"] });
+      setEditingProduct(null);
+      form.reset();
+      setImageUrls([]);
+      toast({
+        title: "Success",
+        description: "Product updated successfully!",
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Error",
+        description: "Failed to update product",
+        variant: "destructive",
+      });
+    },
+  });
+
   const onSubmit = (data: InsertProduct) => {
-    createProductMutation.mutate({
+    const productData = {
       ...data,
       images: imageUrls,
+    };
+
+    if (editingProduct) {
+      updateProductMutation.mutate({
+        id: editingProduct.id,
+        data: productData,
+      });
+    } else {
+      createProductMutation.mutate(productData);
+    }
+  };
+
+  const startEditProduct = (product: Product) => {
+    setEditingProduct(product);
+    setImageUrls(product.images);
+    form.reset({
+      name: product.name,
+      description: product.description,
+      price: product.price,
+      category: product.category,
+      stock: product.stock,
+      images: product.images,
     });
+  };
+
+  const cancelEdit = () => {
+    setEditingProduct(null);
+    setImageUrls([]);
+    form.reset();
   };
 
   const handleImageUrlAdd = () => {
@@ -162,7 +215,19 @@ export default function Admin() {
           {/* Add Product Form */}
           <Card>
             <CardHeader>
-              <CardTitle>Add New Product</CardTitle>
+              <CardTitle>
+                {editingProduct ? "Edit Product" : "Add New Product"}
+              </CardTitle>
+              {editingProduct && (
+                <Button 
+                  variant="outline" 
+                  size="sm" 
+                  onClick={cancelEdit}
+                  className="w-fit"
+                >
+                  Cancel Edit
+                </Button>
+              )}
             </CardHeader>
             <CardContent>
               <Form {...form}>
@@ -317,9 +382,12 @@ export default function Admin() {
                   <Button 
                     type="submit" 
                     className="w-full" 
-                    disabled={createProductMutation.isPending}
+                    disabled={createProductMutation.isPending || updateProductMutation.isPending}
                   >
-                    {createProductMutation.isPending ? "Creating..." : "Add Product"}
+                    {editingProduct 
+                      ? (updateProductMutation.isPending ? "Updating..." : "Update Product")
+                      : (createProductMutation.isPending ? "Creating..." : "Add Product")
+                    }
                   </Button>
                 </form>
               </Form>
@@ -351,14 +419,23 @@ export default function Admin() {
                         <p className="text-sm font-medium">${product.price}</p>
                         <p className="text-xs text-gray-500">Stock: {product.stock}</p>
                       </div>
-                      <Button
-                        variant="destructive"
-                        size="sm"
-                        onClick={() => deleteProductMutation.mutate(product.id)}
-                        disabled={deleteProductMutation.isPending}
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </Button>
+                      <div className="flex gap-2">
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={() => startEditProduct(product)}
+                        >
+                          <Edit className="h-4 w-4" />
+                        </Button>
+                        <Button
+                          variant="destructive"
+                          size="sm"
+                          onClick={() => deleteProductMutation.mutate(product.id)}
+                          disabled={deleteProductMutation.isPending}
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </Button>
+                      </div>
                     </div>
                   ))}
                 </div>

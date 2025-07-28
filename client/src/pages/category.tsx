@@ -94,8 +94,9 @@ export default function CategoryPage() {
           ) : products && products.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
               {products.map((product) => (
-                <div key={product.id} className="group cursor-pointer">
-                  <Card className="overflow-hidden hover:shadow-xl transition-shadow">
+                <Link key={product.id} href={`/product/${product.id}`}>
+                  <div className="group cursor-pointer">
+                    <Card className="overflow-hidden hover:shadow-xl transition-shadow">
                     {product.images.length > 0 && (
                       <div className="relative">
                         <img 
@@ -113,7 +114,11 @@ export default function CategoryPage() {
                         <Button 
                           size="sm"
                           className="bg-primary text-white hover:bg-primary/90"
-                          onClick={() => handleAddToCart(product)}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            handleAddToCart(product);
+                          }}
                           disabled={product.stock === 0}
                         >
                           <ShoppingCart className="h-4 w-4" />
@@ -129,7 +134,8 @@ export default function CategoryPage() {
                       </div>
                     </CardContent>
                   </Card>
-                </div>
+                  </div>
+                </Link>
               ))}
             </div>
           ) : (

@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import { Link } from "wouter";
 import { ShoppingCart, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -67,8 +68,9 @@ export default function FeaturedProducts() {
         
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {products?.slice(0, 4).map((product) => (
-            <div key={product.id} className="group cursor-pointer">
-              <Card className="overflow-hidden hover:shadow-xl transition-shadow">
+            <Link key={product.id} href={`/product/${product.id}`}>
+              <div className="group cursor-pointer">
+                <Card className="overflow-hidden hover:shadow-xl transition-shadow">
                 {product.images.length > 0 && (
                   <div className="relative">
                     <img 
@@ -86,7 +88,11 @@ export default function FeaturedProducts() {
                     <Button 
                       size="sm"
                       className="bg-primary text-white hover:bg-primary/90"
-                      onClick={() => handleAddToCart(product)}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        handleAddToCart(product);
+                      }}
                       disabled={product.stock === 0}
                     >
                       <ShoppingCart className="h-4 w-4" />
@@ -102,7 +108,8 @@ export default function FeaturedProducts() {
                   </div>
                 </CardContent>
               </Card>
-            </div>
+              </div>
+            </Link>
           ))}
         </div>
       </div>
