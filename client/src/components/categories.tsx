@@ -11,7 +11,7 @@ const categories = [
   {
     name: "Fruit Plants", 
     description: "Grow your own delicious fruits",
-    image: "https://images.unsplash.com/photo-1587132976302-c0e4b7abe6a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300",
+    image: "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300",
     slug: "fruit plants"
   }
 ];
