@@ -1,28 +1,15 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "wouter";
-import { ShoppingCart, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { Product } from "@shared/schema";
-import { useCartStore } from "@/lib/cart-store";
-import { useToast } from "@/hooks/use-toast";
 
 export default function FeaturedProducts() {
-  const { toast } = useToast();
-  const { addItem } = useCartStore();
-  
   const { data: products, isLoading } = useQuery<Product[]>({
     queryKey: ["/api/products"],
   });
-
-  const handleAddToCart = (product: Product) => {
-    addItem(product, 1);
-    toast({
-      title: "Added to cart",
-      description: `${product.name} has been added to your cart.`,
-    });
-  };
 
   if (isLoading) {
     return (
@@ -40,10 +27,6 @@ export default function FeaturedProducts() {
                 <CardContent className="p-6">
                   <Skeleton className="h-6 w-3/4 mb-2" />
                   <Skeleton className="h-4 w-full mb-4" />
-                  <div className="flex justify-between items-center">
-                    <Skeleton className="h-8 w-20" />
-                    <Skeleton className="h-10 w-12" />
-                  </div>
                 </CardContent>
               </Card>
             ))}
@@ -82,30 +65,7 @@ export default function FeaturedProducts() {
                 )}
                 <CardContent className="p-6">
                   <h4 className="font-semibold text-gray-800 text-lg mb-2">{product.name}</h4>
-                  <p className="text-gray-600 text-sm mb-4 line-clamp-2">{product.description}</p>
-                  <div className="flex justify-between items-center">
-                    <span className="text-2xl font-bold text-primary">${product.price}</span>
-                    <Button 
-                      size="sm"
-                      className="bg-primary text-white hover:bg-primary/90"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        handleAddToCart(product);
-                      }}
-                      disabled={product.stock === 0}
-                    >
-                      <ShoppingCart className="h-4 w-4" />
-                    </Button>
-                  </div>
-                  <div className="mt-3 flex items-center">
-                    <span className="text-sm text-gray-500">Stock: </span>
-                    <span className={`text-sm font-medium ml-1 ${
-                      product.stock > 0 ? 'text-primary' : 'text-red-500'
-                    }`}>
-                      {product.stock > 0 ? `${product.stock} available` : 'Out of stock'}
-                    </span>
-                  </div>
+                  <p className="text-gray-600 text-sm line-clamp-3">{product.description}</p>
                 </CardContent>
               </Card>
               </div>
