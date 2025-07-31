@@ -32,8 +32,9 @@ export default function Admin() {
     queryKey: ["/api/products"],
   });
 
-  const { data: orders } = useQuery<Order[]>({
+  const { data: orders, refetch: refetchOrders } = useQuery<Order[]>({
     queryKey: ["/api/orders"],
+    refetchInterval: 5000, // Refresh every 5 seconds
   });
 
   const form = useForm<InsertProduct>({

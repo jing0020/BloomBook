@@ -19,14 +19,14 @@ interface EmailParams {
 
 export async function sendEmail(params: EmailParams): Promise<boolean> {
   if (!process.env.SENDGRID_API_KEY) {
-    console.log(`Email notification would be sent to ${params.to}: ${params.subject}`);
+    console.log(`[EMAIL SIMULATION] Would send to ${params.to}: ${params.subject}`);
     return false;
   }
 
   try {
     await mailService.send({
       to: params.to,
-      from: params.from,
+      from: params.from, // This needs to be verified in SendGrid
       subject: params.subject,
       text: params.text,
       html: params.html,
@@ -35,6 +35,9 @@ export async function sendEmail(params: EmailParams): Promise<boolean> {
     return true;
   } catch (error) {
     console.error('SendGrid email error:', error);
+    console.log(`[EMAIL FAILED] Content would have been sent to ${params.to}:`);
+    console.log(`Subject: ${params.subject}`);
+    console.log(`Body: ${params.text}`);
     return false;
   }
 }
@@ -104,7 +107,7 @@ The Green Thumb Nursery Team
 
   return {
     to: order.customerEmail,
-    from: 'noreply@nursery.com', // You should use a verified sender email
+    from: 'yingjing.work@gmail.com', // Must be verified in SendGrid
     subject: `Order Confirmation - Pickup on ${new Date(order.pickupDate).toLocaleDateString()}`,
     text,
     html,
