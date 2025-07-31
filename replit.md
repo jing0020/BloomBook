@@ -2,7 +2,7 @@
 
 ## Overview
 
-This is a full-stack nursery e-commerce application built with React, Express, and PostgreSQL. The application allows customers to browse plants and flowers, add them to a cart, and schedule pickup orders. It includes an admin panel for product management and uses a modern tech stack with TypeScript, Tailwind CSS, and Drizzle ORM.
+This is a full-stack nursery e-commerce application built with React, Express, and PostgreSQL. The application allows customers to browse plants and flowers, add them to a cart, and schedule pickup orders. It includes a comprehensive admin panel with order management, pickup calendar, and automated email notifications using SendGrid.
 
 ## User Preferences
 
@@ -60,9 +60,12 @@ Preferred communication style: Simple, everyday language.
    - Order validation and submission
 
 5. **Admin Panel**:
-   - Product management (CRUD operations)
-   - Order management and status updates
-   - Form-based product creation with image support
+   - Tabbed interface with Products, Orders, and Calendar views
+   - Product management (CRUD operations with image support)
+   - Comprehensive order management with detailed modal views
+   - Visual pickup calendar with color-coded order status
+   - Order status updates with real-time refresh
+   - Automated email notifications via SendGrid
 
 ### Server-Side Components
 1. **Storage Layer**:
@@ -101,7 +104,10 @@ Preferred communication style: Simple, everyday language.
 4. **Admin Operations**:
    - Product CRUD through dedicated admin page
    - Real-time inventory management
-   - Order status updates
+   - Comprehensive order management with detailed views
+   - Visual pickup calendar showing scheduled appointments
+   - Order status updates with immediate email notifications
+   - Automated customer communication via SendGrid
 
 ## External Dependencies
 
@@ -119,6 +125,7 @@ Preferred communication style: Simple, everyday language.
 - **Framework**: express with TypeScript support
 - **Database**: drizzle-orm, @neondatabase/serverless
 - **Session Management**: connect-pg-simple for PostgreSQL sessions
+- **Email Service**: @sendgrid/mail for automated order confirmations
 - **Development**: tsx for TypeScript execution, vite for frontend integration
 - **Build**: esbuild for server bundling
 
@@ -149,3 +156,22 @@ Preferred communication style: Simple, everyday language.
 - **Connection**: Environment-based DATABASE_URL configuration
 
 The application is designed to be easily deployable on Replit with automatic environment detection and appropriate fallbacks for development scenarios.
+
+## Recent Changes (July 31, 2025)
+
+### Admin Panel Enhancements
+- **Order Details Modal**: Clickable eye icon to view complete order information including customer details, pickup schedule, and order items
+- **Pickup Calendar**: Visual calendar component showing all scheduled pickups with color-coded status indicators
+- **Tabbed Interface**: Organized admin panel with Products, Orders, and Calendar tabs for better workflow
+- **Real-time Updates**: Auto-refresh functionality updates order data every 5 seconds
+
+### Email Notification System
+- **SendGrid Integration**: Professional order confirmation emails sent automatically
+- **Verified Sender Setup**: Configured with verified email address for reliable delivery
+- **Email Templates**: HTML and text versions with order details, pickup information, and business branding
+- **Error Handling**: Graceful fallback with detailed logging when email service unavailable
+
+### Technical Improvements
+- **API Key Management**: Full access SendGrid API key configured for email sending
+- **Order Status Management**: PUT endpoint for updating order status from admin panel
+- **Enhanced Error Handling**: Comprehensive logging and user feedback for all operations
