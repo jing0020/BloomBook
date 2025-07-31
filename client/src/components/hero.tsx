@@ -16,22 +16,7 @@ export default function Hero() {
           <p className="text-xl md:text-2xl mb-8 text-gray-200">
             Discover premium plants, flowers, and garden essentials from our local nursery
           </p>
-          <div className="flex flex-col sm:flex-row gap-4">
-            <Button 
-              size="lg"
-              className="bg-primary text-white hover:bg-primary/90 font-semibold"
-              onClick={() => document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' })}
-            >
-              Shop Plants
-            </Button>
-            <Button 
-              variant="outline" 
-              size="lg"
-              className="border-2 border-white text-white hover:bg-white hover:text-gray-800 font-semibold"
-            >
-              Schedule Visit
-            </Button>
-          </div>
+
         </div>
       </div>
     </section>
