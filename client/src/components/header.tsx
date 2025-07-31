@@ -14,7 +14,7 @@ export default function Header() {
           <Link href="/">
             <div className="flex items-center space-x-2 cursor-pointer">
               <Leaf className="text-primary text-2xl" />
-              <h1 className="text-xl font-bold text-gray-800">Bloom & Grow</h1>
+              <h1 className="text-xl font-bold text-gray-800">Xu's Nursery</h1>
             </div>
           </Link>
           

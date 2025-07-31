@@ -8,7 +8,7 @@ export default function Footer() {
           <div>
             <div className="flex items-center space-x-2 mb-4">
               <Leaf className="text-primary text-2xl" />
-              <h3 className="text-xl font-bold">Bloom & Grow</h3>
+              <h3 className="text-xl font-bold">Xu's Nursery</h3>
             </div>
             <p className="text-gray-300 mb-4">
               Your local nursery providing premium plants and expert gardening advice since 1985.
@@ -59,7 +59,7 @@ export default function Footer() {
               </div>
               <div className="flex items-center">
                 <Mail className="text-primary mr-3 h-5 w-5 flex-shrink-0" />
-                <span className="text-gray-300">info@bloomandgrow.com</span>
+                <span className="text-gray-300">info@xusnursery.com</span>
               </div>
               <div className="flex items-center">
                 <Clock className="text-primary mr-3 h-5 w-5 flex-shrink-0" />
@@ -70,7 +70,7 @@ export default function Footer() {
         </div>
         
         <div className="border-t border-gray-700 mt-8 pt-8 text-center">
-          <p className="text-gray-300">&copy; 2024 Bloom & Grow Nursery. All rights reserved.</p>
+          <p className="text-gray-300">&copy; 2024 Xu's Nursery. All rights reserved.</p>
         </div>
       </div>
     </footer>
