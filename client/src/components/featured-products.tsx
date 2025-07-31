@@ -22,9 +22,9 @@ export default function FeaturedProducts() {
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {[...Array(4)].map((_, i) => (
-              <Card key={i} className="overflow-hidden">
+              <Card key={i} className="overflow-hidden h-full flex flex-col">
                 <Skeleton className="w-full h-64" />
-                <CardContent className="p-6">
+                <CardContent className="p-6 flex-1">
                   <Skeleton className="h-6 w-3/4 mb-2" />
                   <Skeleton className="h-4 w-full mb-4" />
                 </CardContent>
@@ -52,8 +52,8 @@ export default function FeaturedProducts() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {products?.slice(0, 4).map((product) => (
             <Link key={product.id} href={`/product/${product.id}`}>
-              <div className="group cursor-pointer">
-                <Card className="overflow-hidden hover:shadow-xl transition-shadow">
+              <div className="group cursor-pointer h-full">
+                <Card className="overflow-hidden hover:shadow-xl transition-shadow h-full flex flex-col">
                 {product.images.length > 0 && (
                   <div className="relative">
                     <img 
@@ -63,9 +63,9 @@ export default function FeaturedProducts() {
                     />
                   </div>
                 )}
-                <CardContent className="p-6">
+                <CardContent className="p-6 flex-1 flex flex-col">
                   <h4 className="font-semibold text-gray-800 text-lg mb-2">{product.name}</h4>
-                  <p className="text-gray-600 text-sm line-clamp-3">{product.description}</p>
+                  <p className="text-gray-600 text-sm line-clamp-3 flex-1">{product.description}</p>
                 </CardContent>
               </Card>
               </div>
