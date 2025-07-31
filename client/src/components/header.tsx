@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { Search, ShoppingCart, Menu, Leaf } from "lucide-react";
+import { ShoppingCart, Menu, Leaf } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useCartStore } from "@/lib/cart-store";
 
@@ -34,9 +34,6 @@ export default function Header() {
           </nav>
 
           <div className="flex items-center space-x-4">
-            <Button variant="ghost" size="sm">
-              <Search className="h-5 w-5" />
-            </Button>
             <Button 
               variant="ghost" 
               size="sm" 
