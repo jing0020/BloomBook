@@ -14,7 +14,7 @@ export default function Hero() {
         <div className="text-white max-w-2xl">
           <h2 className="text-4xl md:text-6xl font-bold mb-4">Transform Your Garden</h2>
           <p className="text-xl md:text-2xl mb-8 text-gray-200">
-            Discover premium plants, flowers, and garden essentials from our local nursery
+            Discover plants and flowers you love from our premium collections
           </p>
 
         </div>
