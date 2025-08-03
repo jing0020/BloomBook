@@ -13,7 +13,7 @@ export default function Hero() {
       <div className="relative container mx-auto px-4 h-full flex items-start pt-16">
         <div className="text-white max-w-2xl">
           <h2 className="text-4xl md:text-6xl font-bold mb-4">Transform Your Garden</h2>
-          <p className="text-xl md:text-2xl mb-8 text-gray-200">Discover plants and flowers you love from our premium collections</p>
+          <p className="text-lg md:text-xl mb-8 text-gray-200">Discover plants and flowers you love from our premium collections</p>
 
         </div>
       </div>
