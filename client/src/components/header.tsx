@@ -25,9 +25,9 @@ export default function Header() {
             <Link href="/plants" className="text-gray-700 hover:text-primary transition-colors">
               Plants
             </Link>
-            <a href="#categories" className="text-gray-700 hover:text-primary transition-colors">
+            <Link href="/#categories" className="text-gray-700 hover:text-primary transition-colors">
               Categories
-            </a>
+            </Link>
             <a href="#contact" className="text-gray-700 hover:text-primary transition-colors">
               Contact
             </a>
