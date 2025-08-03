@@ -10,7 +10,7 @@ export default function Hero() {
         }}
       />
       <div className="absolute inset-0 bg-black bg-opacity-40" />
-      <div className="relative container mx-auto px-4 h-full flex items-center">
+      <div className="relative container mx-auto px-4 h-full flex items-start pt-16">
         <div className="text-white max-w-2xl">
           <h2 className="text-4xl md:text-6xl font-bold mb-4">Transform Your Garden</h2>
           <p className="text-xl md:text-2xl mb-8 text-gray-200">
