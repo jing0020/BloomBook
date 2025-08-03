@@ -44,9 +44,11 @@ export default function FeaturedProducts() {
             <h3 className="text-3xl font-bold text-gray-800 mb-4">Featured Plants</h3>
             <p className="text-gray-600 text-lg">Our most popular selections</p>
           </div>
-          <Button variant="ghost" className="text-primary font-semibold hover:text-primary/80">
-            View All <ArrowRight className="ml-2 h-4 w-4" />
-          </Button>
+          <Link href="/plants">
+            <Button variant="ghost" className="text-primary font-semibold hover:text-primary/80">
+              View All <ArrowRight className="ml-2 h-4 w-4" />
+            </Button>
+          </Link>
         </div>
         
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
