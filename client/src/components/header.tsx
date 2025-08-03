@@ -1,4 +1,4 @@
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { ShoppingCart, Menu, Leaf } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useCartStore } from "@/lib/cart-store";
@@ -6,6 +6,16 @@ import { useCartStore } from "@/lib/cart-store";
 export default function Header() {
   const { toggleCart, getTotalItems } = useCartStore();
   const totalItems = getTotalItems();
+  const [location] = useLocation();
+
+  const handleCategoriesClick = (e: React.MouseEvent) => {
+    if (location === '/') {
+      // On home page, just scroll to categories section
+      e.preventDefault();
+      document.getElementById('categories')?.scrollIntoView({ behavior: 'smooth' });
+    }
+    // On other pages, let the link navigate to home page with anchor
+  };
 
   return (
     <header className="bg-white shadow-sm sticky top-0 z-50">
@@ -25,7 +35,11 @@ export default function Header() {
             <Link href="/plants" className="text-gray-700 hover:text-primary transition-colors">
               Plants
             </Link>
-            <a href="#categories" className="text-gray-700 hover:text-primary transition-colors">
+            <a 
+              href="/#categories" 
+              className="text-gray-700 hover:text-primary transition-colors"
+              onClick={handleCategoriesClick}
+            >
               Categories
             </a>
             <a href="#contact" className="text-gray-700 hover:text-primary transition-colors">
