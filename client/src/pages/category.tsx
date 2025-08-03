@@ -40,6 +40,8 @@ export default function CategoryPage() {
     switch (cat) {
       case 'indoor': return 'Indoor Plants';
       case 'outdoor': return 'Outdoor Flowers';
+      case 'outdoor flowers': return 'Outdoor Flowers';
+      case 'fruit plants': return 'Fruit Plants';
       case 'herbs': return 'Herbs & Vegetables';
       case 'supplies': return 'Garden Supplies';
       default: return 'Products';
@@ -50,6 +52,8 @@ export default function CategoryPage() {
     switch (cat) {
       case 'indoor': return 'Perfect plants for your home and office spaces';
       case 'outdoor': return 'Beautiful flowers to enhance your garden';
+      case 'outdoor flowers': return 'Beautiful blooms for your garden';
+      case 'fruit plants': return 'Grow your own delicious fruits';
       case 'herbs': return 'Fresh herbs and vegetables for your kitchen';
       case 'supplies': return 'Essential tools and accessories for gardening';
       default: return 'Browse our selection of quality products';

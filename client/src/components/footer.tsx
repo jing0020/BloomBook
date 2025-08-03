@@ -41,13 +41,13 @@ export default function Footer() {
             <h4 className="text-lg font-semibold mb-4">Categories</h4>
             <ul className="space-y-2">
               <li>
-                <Link href="/category/outdoor-flowers">
-                  <a className="text-gray-300 hover:text-primary transition-colors">Outdoor Flowers</a>
+                <Link href="/category/outdoor flowers" className="text-gray-300 hover:text-primary transition-colors">
+                  Outdoor Flowers
                 </Link>
               </li>
               <li>
-                <Link href="/category/fruit-plants">
-                  <a className="text-gray-300 hover:text-primary transition-colors">Fruit Plants</a>
+                <Link href="/category/fruit plants" className="text-gray-300 hover:text-primary transition-colors">
+                  Fruit Plants
                 </Link>
               </li>
             </ul>
