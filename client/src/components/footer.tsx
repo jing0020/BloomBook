@@ -1,4 +1,5 @@
 import { Leaf, MapPin, Phone, Mail, Clock } from "lucide-react";
+import { Link } from "wouter";
 
 export default function Footer() {
   return (
@@ -39,10 +40,16 @@ export default function Footer() {
           <div>
             <h4 className="text-lg font-semibold mb-4">Categories</h4>
             <ul className="space-y-2">
-              <li><a href="#" className="text-gray-300 hover:text-primary transition-colors">Indoor Plants</a></li>
-              <li><a href="#" className="text-gray-300 hover:text-primary transition-colors">Outdoor Flowers</a></li>
-              <li><a href="#" className="text-gray-300 hover:text-primary transition-colors">Herbs & Vegetables</a></li>
-              <li><a href="#" className="text-gray-300 hover:text-primary transition-colors">Garden Supplies</a></li>
+              <li>
+                <Link href="/category/outdoor-flowers">
+                  <a className="text-gray-300 hover:text-primary transition-colors">Outdoor Flowers</a>
+                </Link>
+              </li>
+              <li>
+                <Link href="/category/fruit-plants">
+                  <a className="text-gray-300 hover:text-primary transition-colors">Fruit Plants</a>
+                </Link>
+              </li>
             </ul>
           </div>
           
