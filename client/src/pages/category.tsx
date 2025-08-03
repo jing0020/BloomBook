@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useLocation, Link } from "wouter";
 import { ArrowLeft, ShoppingCart } from "lucide-react";
+import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -19,6 +20,11 @@ export default function CategoryPage() {
   
   // Extract category from URL path like /category/indoor
   const category = location.split('/')[2];
+
+  // Scroll to top when component mounts or category changes
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [category]);
   
   const { data: products, isLoading } = useQuery<Product[]>({
     queryKey: ["/api/products", category],
