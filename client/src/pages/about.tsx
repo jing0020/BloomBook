@@ -76,7 +76,7 @@ export default function About() {
             <div className="bg-white rounded-lg shadow-lg p-8">
               <h2 className="text-2xl font-semibold mb-4 text-gray-800">Visit Us</h2>
               <p className="text-gray-600 mb-4">
-                We invite you to visit our nursery and explore our beautiful collection of plants. 
+                We invite you to visit us and explore our beautiful collection of plants. 
                 Our knowledgeable staff is always ready to help you find the perfect plants for 
                 your space and provide expert gardening advice.
               </p>
