@@ -56,12 +56,15 @@ export default function Footer() {
                 <span className="text-gray-300">Irvington Fremont CA 94538</span>
               </div>
               <div className="flex items-center">
-                <Phone className="text-primary mr-3 h-5 w-5 flex-shrink-0" />
-                <span className="text-gray-300">(555) 123-GROW</span>
-              </div>
-              <div className="flex items-center">
-                <Mail className="text-primary mr-3 h-5 w-5 flex-shrink-0" />
-                <span className="text-gray-300">info@xusnursery.com</span>
+                <i className="fab fa-facebook text-primary mr-3 text-xl flex-shrink-0"></i>
+                <a 
+                  href="https://www.prod.facebook.com/profile.php?id=61553061830205&mibextid=wwXIfr" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="text-gray-300 hover:text-primary transition-colors"
+                >
+                  Facebook Page
+                </a>
               </div>
               <div className="flex items-center">
                 <Clock className="text-primary mr-3 h-5 w-5 flex-shrink-0" />
