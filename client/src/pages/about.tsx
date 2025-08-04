@@ -77,14 +77,23 @@ export default function About() {
               <h2 className="text-2xl font-semibold mb-4 text-gray-800">Visit Us</h2>
               <p className="text-gray-600 mb-4">
                 We invite you to visit us and explore our beautiful collection of plants. 
-                Our knowledgeable staff is always ready to help you find the perfect plants for 
-                your space and provide expert gardening advice.
               </p>
               <div className="bg-gray-50 rounded-lg p-6">
                 <h3 className="text-lg font-medium mb-2 text-gray-800">Contact Information</h3>
                 <p className="text-gray-600 mb-1">📍 Visit us at our nursery location</p>
                 <p className="text-gray-600 mb-1">📞 Call us for questions and availability</p>
-                <p className="text-gray-600">✉️ Email us for special orders and inquiries</p>
+                <p className="text-gray-600 mb-1">✉️ Email us for special orders and inquiries</p>
+                <p className="text-gray-600">
+                  📘 Follow us on{" "}
+                  <a 
+                    href="https://www.prod.facebook.com/profile.php?id=61553061830205&mibextid=wwXIfr" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="text-blue-600 hover:text-blue-800 underline"
+                  >
+                    Facebook
+                  </a>
+                </p>
               </div>
             </div>
           </div>
