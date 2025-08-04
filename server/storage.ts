@@ -1,5 +1,8 @@
 import { type Product, type InsertProduct, type Order, type InsertOrder } from "@shared/schema";
 import { randomUUID } from "crypto";
+import { db } from "./db";
+import { products, orders } from "@shared/schema";
+import { eq } from "drizzle-orm";
 
 export interface IStorage {
   // Products
@@ -89,7 +92,7 @@ export class MemStorage implements IStorage {
         id,
         createdAt: new Date(),
         stock: product.stock || 0,
-        images: product.images || [],
+        images: product.images as string[],
       };
       this.products.set(id, fullProduct);
     });
@@ -119,7 +122,7 @@ export class MemStorage implements IStorage {
       id,
       createdAt: new Date(),
       stock: insertProduct.stock || 0,
-      images: insertProduct.images || [],
+      images: insertProduct.images as string[],
     };
     this.products.set(id, product);
     return product;
@@ -133,7 +136,7 @@ export class MemStorage implements IStorage {
       ...product, 
       ...updates,
       stock: updates.stock !== undefined ? updates.stock : product.stock,
-      images: updates.images !== undefined ? updates.images : product.images,
+      images: updates.images !== undefined ? updates.images as string[] : product.images,
     };
     this.products.set(id, updatedProduct);
     return updatedProduct;
@@ -171,6 +174,7 @@ export class MemStorage implements IStorage {
       status: "pending",
       createdAt: new Date(),
       specialInstructions: insertOrder.specialInstructions || null,
+      items: insertOrder.items as Order['items'],
     };
     this.orders.set(id, order);
     
@@ -192,4 +196,101 @@ export class MemStorage implements IStorage {
   }
 }
 
-export const storage = new MemStorage();
+export class DatabaseStorage implements IStorage {
+  async getProducts(): Promise<Product[]> {
+    const result = await db.select().from(products).orderBy(products.createdAt);
+    return result;
+  }
+
+  async getProductById(id: string): Promise<Product | undefined> {
+    const [product] = await db.select().from(products).where(eq(products.id, id));
+    return product || undefined;
+  }
+
+  async getProductsByCategory(category: string): Promise<Product[]> {
+    const result = await db.select().from(products).where(eq(products.category, category));
+    return result;
+  }
+
+  async createProduct(insertProduct: InsertProduct): Promise<Product> {
+    const productData = {
+      name: insertProduct.name,
+      description: insertProduct.description,
+      price: insertProduct.price,
+      category: insertProduct.category,
+      stock: insertProduct.stock || 0,
+      images: insertProduct.images || []
+    };
+    
+    const [product] = await db
+      .insert(products)
+      .values(productData as any)
+      .returning();
+    return product;
+  }
+
+  async updateProduct(id: string, updates: Partial<InsertProduct>): Promise<Product | undefined> {
+    const updateData: any = { ...updates };
+    if (updates.images) {
+      updateData.images = updates.images;
+    }
+    
+    const [product] = await db
+      .update(products)
+      .set(updateData)
+      .where(eq(products.id, id))
+      .returning();
+    return product || undefined;
+  }
+
+  async deleteProduct(id: string): Promise<boolean> {
+    const result = await db.delete(products).where(eq(products.id, id));
+    return (result.rowCount || 0) > 0;
+  }
+
+  async updateProductStock(id: string, quantity: number): Promise<Product | undefined> {
+    const product = await this.getProductById(id);
+    if (!product) return undefined;
+    
+    const newStock = Math.max(0, product.stock - quantity);
+    return this.updateProduct(id, { stock: newStock });
+  }
+
+  async getOrders(): Promise<Order[]> {
+    const result = await db.select().from(orders).orderBy(orders.createdAt);
+    return result;
+  }
+
+  async getOrderById(id: string): Promise<Order | undefined> {
+    const [order] = await db.select().from(orders).where(eq(orders.id, id));
+    return order || undefined;
+  }
+
+  async createOrder(insertOrder: InsertOrder): Promise<Order> {
+    const [order] = await db
+      .insert(orders)
+      .values({
+        ...insertOrder,
+        items: insertOrder.items as any
+      })
+      .returning();
+    
+    // Update product stock
+    for (const item of insertOrder.items) {
+      await this.updateProductStock(item.productId, item.quantity);
+    }
+    
+    return order;
+  }
+
+  async updateOrderStatus(id: string, status: string): Promise<Order | undefined> {
+    const [order] = await db
+      .update(orders)
+      .set({ status })
+      .where(eq(orders.id, id))
+      .returning();
+    return order || undefined;
+  }
+}
+
+export const storage = new DatabaseStorage();
