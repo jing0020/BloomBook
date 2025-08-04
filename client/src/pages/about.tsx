@@ -82,7 +82,6 @@ export default function About() {
                 <h3 className="text-lg font-medium mb-2 text-gray-800">Contact Information</h3>
                 <p className="text-gray-600 mb-1">📍 Visit us at our nursery location</p>
                 <p className="text-gray-600 mb-1">📞 Call us for questions and availability</p>
-                <p className="text-gray-600 mb-1">✉️ Email us for special orders and inquiries</p>
                 <p className="text-gray-600">
                   📘 Follow us on{" "}
                   <a 
