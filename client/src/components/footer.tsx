@@ -15,7 +15,7 @@ export default function Footer() {
               Your local nursery providing premium plants and expert gardening advice since 1985.
             </p>
             <div className="flex space-x-4">
-              <a href="#" className="text-gray-300 hover:text-primary transition-colors">
+              <a href="https://www.prod.facebook.com/profile.php?id=61553061830205&mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:text-primary transition-colors">
                 <i className="fab fa-facebook text-xl"></i>
               </a>
               <a href="#" className="text-gray-300 hover:text-primary transition-colors">
