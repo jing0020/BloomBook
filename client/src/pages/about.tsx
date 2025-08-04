@@ -17,8 +17,9 @@ export default function About() {
             <div className="bg-white rounded-lg shadow-lg p-8 mb-8">
               <h2 className="text-2xl font-semibold mb-4 text-gray-800">Our Story</h2>
               <p className="text-gray-600 mb-4">
-                Founded with a passion for nurturing nature, Xu's Nursery has been serving the community 
-                with premium plants and flowers for years. Our journey began with a simple belief: 
+                We are an old couple of seniors living in Fremont, CA who have loved growing stuff since 
+                we were young. After we moved to Fremont from China, we continued to grow stuff and helped 
+                friends in the neighborhood to grow their plants. Then our journey began with a simple belief: 
                 everyone deserves to experience the joy and beauty that plants bring to our lives.
               </p>
               <p className="text-gray-600">
