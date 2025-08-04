@@ -30,7 +30,11 @@ export default function Footer() {
           <div>
             <h4 className="text-lg font-semibold mb-4">Quick Links</h4>
             <ul className="space-y-2">
-              <li><a href="#" className="text-gray-300 hover:text-primary transition-colors">About Us</a></li>
+              <li>
+                <Link href="/about" className="text-gray-300 hover:text-primary transition-colors">
+                  About Us
+                </Link>
+              </li>
               <li><a href="#" className="text-gray-300 hover:text-primary transition-colors">Plant Care Guide</a></li>
               <li><a href="#" className="text-gray-300 hover:text-primary transition-colors">Delivery Areas</a></li>
               <li><a href="#" className="text-gray-300 hover:text-primary transition-colors">Returns Policy</a></li>

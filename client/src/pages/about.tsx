@@ -1,0 +1,86 @@
+import { useEffect } from 'react';
+
+export default function About() {
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
+  return (
+    <div className="min-h-screen bg-gray-50">
+      <div className="container mx-auto px-4 py-16">
+        <div className="max-w-4xl mx-auto">
+          <h1 className="text-4xl md:text-5xl font-bold text-center mb-8 text-gray-800">
+            About Xu's Nursery
+          </h1>
+          
+          <div className="prose prose-lg max-w-none">
+            <div className="bg-white rounded-lg shadow-lg p-8 mb-8">
+              <h2 className="text-2xl font-semibold mb-4 text-gray-800">Our Story</h2>
+              <p className="text-gray-600 mb-4">
+                Founded with a passion for nurturing nature, Xu's Nursery has been serving the community 
+                with premium plants and flowers for years. Our journey began with a simple belief: 
+                everyone deserves to experience the joy and beauty that plants bring to our lives.
+              </p>
+              <p className="text-gray-600">
+                From humble beginnings to becoming a trusted name in the nursery business, we have 
+                remained committed to providing high-quality plants, expert advice, and exceptional 
+                customer service to help you create the garden of your dreams.
+              </p>
+            </div>
+
+            <div className="bg-white rounded-lg shadow-lg p-8 mb-8">
+              <h2 className="text-2xl font-semibold mb-4 text-gray-800">Our Mission</h2>
+              <p className="text-gray-600 mb-4">
+                At Xu's Nursery, we believe in the transformative power of plants. Our mission is to 
+                help you cultivate beautiful outdoor spaces while promoting environmental sustainability 
+                and connecting people with nature.
+              </p>
+              <p className="text-gray-600">
+                We specialize in outdoor flowers and fruit plants, carefully selecting varieties that 
+                thrive in our local climate and providing you with healthy, vibrant plants that will 
+                flourish in your garden.
+              </p>
+            </div>
+
+            <div className="bg-white rounded-lg shadow-lg p-8 mb-8">
+              <h2 className="text-2xl font-semibold mb-4 text-gray-800">What We Offer</h2>
+              <div className="grid md:grid-cols-2 gap-6">
+                <div>
+                  <h3 className="text-xl font-medium mb-2 text-gray-800">Outdoor Flowers</h3>
+                  <p className="text-gray-600">
+                    Brighten your garden with our stunning collection of outdoor flowers. From 
+                    seasonal annuals to perennial favorites, we have blooms for every season 
+                    and garden style.
+                  </p>
+                </div>
+                <div>
+                  <h3 className="text-xl font-medium mb-2 text-gray-800">Fruit Plants</h3>
+                  <p className="text-gray-600">
+                    Grow your own fresh fruit with our selection of fruit trees, berry bushes, 
+                    and vine plants. Enjoy the satisfaction of harvesting homegrown produce 
+                    from your own backyard.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-white rounded-lg shadow-lg p-8">
+              <h2 className="text-2xl font-semibold mb-4 text-gray-800">Visit Us</h2>
+              <p className="text-gray-600 mb-4">
+                We invite you to visit our nursery and explore our beautiful collection of plants. 
+                Our knowledgeable staff is always ready to help you find the perfect plants for 
+                your space and provide expert gardening advice.
+              </p>
+              <div className="bg-gray-50 rounded-lg p-6">
+                <h3 className="text-lg font-medium mb-2 text-gray-800">Contact Information</h3>
+                <p className="text-gray-600 mb-1">📍 Visit us at our nursery location</p>
+                <p className="text-gray-600 mb-1">📞 Call us for questions and availability</p>
+                <p className="text-gray-600">✉️ Email us for special orders and inquiries</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

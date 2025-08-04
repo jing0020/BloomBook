@@ -157,13 +157,20 @@ Preferred communication style: Simple, everyday language.
 
 The application is designed to be easily deployable on Replit with automatic environment detection and appropriate fallbacks for development scenarios.
 
-## Recent Changes (August 3, 2025)
+## Recent Changes (August 4, 2025)
 
-### Home Page Redesign for Showcase Experience
+### About Us Page Addition
+- **New About Page**: Created comprehensive `/about` page with nursery background, mission, and offerings
+- **Footer Navigation**: Updated "About Us" link in footer to properly navigate to the new About page
+- **Content Structure**: Organized information into Our Story, Our Mission, What We Offer, and Visit Us sections
+- **Design Consistency**: Maintained visual consistency with existing page layouts and responsive design
+
+### Home Page Redesign for Showcase Experience (August 3, 2025)
 - **Search Removal**: Completely removed search functionality from header and home page for cleaner design
 - **Featured Plants Showcase**: Updated to display only images and descriptions, removing commercial elements (prices, cart buttons, stock info)
 - **Uniform Card Layout**: Made all Featured Plants cards the same size with consistent spacing and alignment
 - **Gallery Focus**: Home page now serves as a beautiful showcase gallery rather than a sales-focused storefront
+- **Hero Section Updates**: Updated hero text to "Transform Your Garden" with description "Discover plants and flowers you love from our premium collections" using user's chrysanthemum background photo
 
 ### Navigation & User Experience Improvements
 - **All Plants Page**: Created comprehensive `/plants` page with full product listing and shopping functionality
@@ -172,7 +179,7 @@ The application is designed to be easily deployable on Replit with automatic env
 - **Smooth Scrolling**: Added automatic scroll-to-top functionality for better user experience on category and all plants pages
 
 ### Technical Architecture Updates
-- **Route Management**: Added `/plants` route in App.tsx for comprehensive plant browsing
+- **Route Management**: Added `/plants` and `/about` routes in App.tsx for comprehensive site navigation
 - **Component Separation**: Clear distinction between showcase components (home) and shopping components (category/all plants pages)
 - **Consistent UI Patterns**: Unified card layouts and navigation patterns across all plant listing pages
 
