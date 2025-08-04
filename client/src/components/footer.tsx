@@ -35,12 +35,6 @@ export default function Footer() {
                   About Us
                 </Link>
               </li>
-            </ul>
-          </div>
-          
-          <div>
-            <h4 className="text-lg font-semibold mb-4">Categories</h4>
-            <ul className="space-y-2">
               <li>
                 <Link href="/category/outdoor flowers" className="text-gray-300 hover:text-primary transition-colors">
                   Outdoor Flowers
