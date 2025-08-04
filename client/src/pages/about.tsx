@@ -17,15 +17,23 @@ export default function About() {
             <div className="bg-white rounded-lg shadow-lg p-8 mb-8">
               <h2 className="text-2xl font-semibold mb-4 text-gray-800">Our Story</h2>
               <p className="text-gray-600 mb-4">
-                We are an old couple of seniors living in Fremont, CA who have loved growing stuff since 
-                we were young. After we moved to Fremont from China, we continued to grow stuff and helped 
-                friends in the neighborhood to grow their plants. Then our journey began with a simple belief: 
-                everyone deserves to experience the joy and beauty that plants bring to our lives.
+                We are a couple of seasoned garden enthusiasts, blessed with a lifelong love for growing things. 
+                After moving to Fremont, CA from China, we carried this passion with us, nurturing plants and 
+                helping our neighbors cultivate their gardens. Over time, what started as a simple hobby turned 
+                into something much more—a belief that everyone deserves the joy and beauty that plants bring 
+                into their lives.
+              </p>
+              <p className="text-gray-600 mb-4">
+                From our humble beginnings, we've dedicated ourselves to sharing that joy with others. What 
+                started with helping friends and family grow their own plants has blossomed into a trusted 
+                name in the nursery business. Our goal has always been simple: to offer high-quality plants, 
+                expert advice, and exceptional customer service, so that you too can create the garden of 
+                your dreams.
               </p>
               <p className="text-gray-600">
-                From humble beginnings to becoming a trusted name in the nursery business, we have 
-                remained committed to providing high-quality plants, expert advice, and exceptional 
-                customer service to help you create the garden of your dreams.
+                Whether you're a seasoned gardener or just starting out, we're here to help you every step 
+                of the way. Welcome to our journey—where the love for growing things never fades and the 
+                beauty of plants continues to inspire us all.
               </p>
             </div>
 
