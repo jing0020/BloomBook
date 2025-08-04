@@ -53,7 +53,7 @@ export default function Footer() {
             <div className="space-y-3">
               <div className="flex items-center">
                 <MapPin className="text-primary mr-3 h-5 w-5 flex-shrink-0" />
-                <span className="text-gray-300">123 Garden Lane, Green Valley, CA 91234</span>
+                <span className="text-gray-300">Irvington Fremont CA 94538</span>
               </div>
               <div className="flex items-center">
                 <Phone className="text-primary mr-3 h-5 w-5 flex-shrink-0" />
