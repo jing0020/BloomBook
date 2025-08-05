@@ -19,12 +19,13 @@ import { queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import OrderDetailsModal from "@/components/order-details-modal";
 import PickupCalendar from "@/components/pickup-calendar";
+import { ObjectUploader } from "@/components/ObjectUploader";
 import { format } from "date-fns";
 
 export default function Admin() {
   const { toast } = useToast();
   const [imageUrls, setImageUrls] = useState<string[]>([]);
-  const [isUploading, setIsUploading] = useState(false);
+
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
   const [activeTab, setActiveTab] = useState("products");
   
@@ -158,40 +159,34 @@ export default function Admin() {
     }
   };
 
-  const handleFileUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    if (!file) return;
+  const handleGetUploadParameters = async () => {
+    const response = await fetch('/api/objects/upload', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+    });
+    
+    if (!response.ok) {
+      throw new Error('Failed to get upload URL');
+    }
+    
+    const { uploadURL } = await response.json();
+    return {
+      method: 'PUT' as const,
+      url: uploadURL,
+    };
+  };
 
-    setIsUploading(true);
-    try {
-      const formData = new FormData();
-      formData.append('image', file);
-
-      const response = await fetch('/api/upload', {
-        method: 'POST',
-        body: formData,
-      });
-
-      if (response.ok) {
-        const result = await response.json();
-        setImageUrls([...imageUrls, result.url]);
-        toast({
-          title: "Success",
-          description: "Image uploaded successfully!",
-        });
-      } else {
-        throw new Error('Upload failed');
-      }
-    } catch (error) {
+  const handleUploadComplete = (result: any) => {
+    if (result.successful && result.successful.length > 0) {
+      const uploadedFile = result.successful[0];
+      const imageUrl = uploadedFile.uploadURL.split('?')[0]; // Remove query params
+      setImageUrls([...imageUrls, imageUrl]);
       toast({
-        title: "Error",
-        description: "Failed to upload image",
-        variant: "destructive",
+        title: "Success",
+        description: "Image uploaded successfully!",
       });
-    } finally {
-      setIsUploading(false);
-      // Reset file input
-      event.target.value = '';
     }
   };
 
@@ -350,26 +345,16 @@ export default function Admin() {
                     <label className="text-sm font-medium">Product Images</label>
                     <div className="mt-2 space-y-2">
                       <div className="grid grid-cols-2 gap-2">
-                        <div>
-                          <input
-                            type="file"
-                            accept="image/*"
-                            onChange={handleFileUpload}
-                            className="hidden"
-                            id="file-upload"
-                            disabled={isUploading}
-                          />
-                          <Button 
-                            type="button" 
-                            variant="outline" 
-                            onClick={() => document.getElementById('file-upload')?.click()}
-                            className="w-full"
-                            disabled={isUploading}
-                          >
-                            <Upload className="h-4 w-4 mr-2" />
-                            {isUploading ? "Uploading..." : "Upload Image"}
-                          </Button>
-                        </div>
+                        <ObjectUploader
+                          maxNumberOfFiles={1}
+                          maxFileSize={10485760}
+                          onGetUploadParameters={handleGetUploadParameters}
+                          onComplete={handleUploadComplete}
+                          buttonClassName="w-full"
+                        >
+                          <Upload className="h-4 w-4 mr-2" />
+                          Upload Image
+                        </ObjectUploader>
                         <Button 
                           type="button" 
                           variant="outline" 
