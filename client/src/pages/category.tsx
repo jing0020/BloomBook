@@ -72,6 +72,10 @@ export default function CategoryPage() {
     if (url.startsWith('http')) {
       return url;
     }
+    // If it's a path starting with /objects (object storage), use as is
+    if (url.startsWith('/objects')) {
+      return url;
+    }
     // If it's a path starting with /uploads (old system), use as is
     if (url.startsWith('/uploads')) {
       return url;

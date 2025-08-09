@@ -178,15 +178,44 @@ export default function Admin() {
     };
   };
 
-  const handleUploadComplete = (result: any) => {
+  const handleUploadComplete = async (result: any) => {
     if (result.successful && result.successful.length > 0) {
       const uploadedFile = result.successful[0];
-      const imageUrl = uploadedFile.uploadURL.split('?')[0]; // Remove query params
-      setImageUrls([...imageUrls, imageUrl]);
-      toast({
-        title: "Success",
-        description: "Image uploaded successfully!",
-      });
+      const uploadURL = uploadedFile.uploadURL.split('?')[0]; // Remove query params
+      
+      try {
+        // Notify server about the uploaded image to get proper serving path
+        const response = await fetch('/api/objects/process-upload', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ uploadURL }),
+        });
+        
+        if (response.ok) {
+          const { imagePath } = await response.json();
+          setImageUrls([...imageUrls, imagePath]);
+          toast({
+            title: "Success", 
+            description: "Image uploaded successfully!",
+          });
+        } else {
+          // Fallback: use the upload URL directly
+          setImageUrls([...imageUrls, uploadURL]);
+          toast({
+            title: "Success",
+            description: "Image uploaded successfully!",
+          });
+        }
+      } catch (error) {
+        // Fallback: use the upload URL directly
+        setImageUrls([...imageUrls, uploadURL]);
+        toast({
+          title: "Success",
+          description: "Image uploaded successfully!",
+        });
+      }
     }
   };
 

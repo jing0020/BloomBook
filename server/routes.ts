@@ -21,6 +21,29 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Process uploaded image and return proper serving path
+  app.post("/api/objects/process-upload", async (req, res) => {
+    try {
+      const { uploadURL } = req.body;
+      const imagePath = objectStorageService.normalizeObjectEntityPath(uploadURL);
+      res.json({ imagePath });
+    } catch (error) {
+      console.error("Error processing upload:", error);
+      res.status(500).json({ error: "Failed to process upload" });
+    }
+  });
+
+  // Serve object storage images
+  app.get("/objects/:objectPath(*)", async (req, res) => {
+    try {
+      const objectFile = await objectStorageService.getObjectEntityFile(req.path);
+      objectStorageService.downloadObject(objectFile, res);
+    } catch (error) {
+      console.error("Error serving object:", error);
+      res.status(404).json({ error: "Object not found" });
+    }
+  });
+
   // Serve public objects
   app.get("/public-objects/:filePath(*)", async (req, res) => {
     const filePath = req.params.filePath;
