@@ -1,4 +1,5 @@
 import type { Express } from "express";
+import express from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertProductSchema, insertOrderSchema } from "@shared/schema";
@@ -43,6 +44,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(404).json({ error: "Object not found" });
     }
   });
+
+  // Serve attached assets
+  app.use("/assets", express.static("attached_assets"));
 
   // Serve public objects
   app.get("/public-objects/:filePath(*)", async (req, res) => {
