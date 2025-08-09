@@ -157,7 +157,23 @@ Preferred communication style: Simple, everyday language.
 
 The application is designed to be easily deployable on Replit with automatic environment detection and appropriate fallbacks for development scenarios.
 
-## Recent Changes (August 4, 2025)
+## Recent Changes (August 9, 2025)
+
+### Image Storage System Implementation
+- **Cloud Storage Integration**: Implemented Google Cloud Storage for scalable image hosting
+- **Database Schema**: Images stored as URL arrays in PostgreSQL `images` column (jsonb type)
+- **Upload System**: Modern ObjectUploader component with presigned URLs for direct cloud uploads
+- **Serving Routes**: Added `/objects/` routes for secure image serving from cloud storage
+- **Admin Panel Enhancement**: Updated with drag-drop image upload interface and proper cloud storage integration
+- **Architecture**: Images stored in cloud (not database files) with URL references - industry best practice for performance and scalability
+
+### Database Migration to PostgreSQL
+- **Complete Migration**: Transitioned from in-memory storage to persistent PostgreSQL database
+- **Cloud Database**: Using Neon Database (serverless PostgreSQL) for production reliability
+- **Data Persistence**: All products, orders, and customer data now permanently stored
+- **Session Management**: PostgreSQL-based user sessions for admin functionality
+
+## Previous Changes (August 4, 2025)
 
 ### About Us Page Addition
 - **New About Page**: Created comprehensive `/about` page with nursery background, mission, and offerings
