@@ -66,6 +66,24 @@ export default function CategoryPage() {
     }
   };
 
+  // Helper function to handle different image URL formats
+  const getImageUrl = (url: string) => {
+    // If it's already a full URL (from object storage), use as is
+    if (url.startsWith('http')) {
+      return url;
+    }
+    // If it's a path starting with /uploads (old system), use as is
+    if (url.startsWith('/uploads')) {
+      return url;
+    }
+    // If it's a public object path, serve through our public objects endpoint
+    if (url.startsWith('/public-objects')) {
+      return url;
+    }
+    // Default to serving through public objects
+    return `/public-objects/${url}`;
+  };
+
   return (
     <div className="min-h-screen bg-gray-50">
       <Header />
@@ -107,40 +125,53 @@ export default function CategoryPage() {
                 <Link key={product.id} href={`/product/${product.id}`}>
                   <div className="group cursor-pointer">
                     <Card className="overflow-hidden hover:shadow-xl transition-shadow">
-                    {product.images.length > 0 && (
-                      <div className="relative">
+                    {product.images.length > 0 ? (
+                      <div className="relative overflow-hidden">
                         <img 
-                          src={product.images[0]} 
-                          alt={product.name}
-                          className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
+                          src={getImageUrl(product.images[0])} 
+                          alt={`${product.name} - Beautiful flower`}
+                          className="w-full h-72 object-cover group-hover:scale-105 transition-transform duration-300"
+                          loading="lazy"
                         />
+                        {/* Flower name overlay on image */}
+                        <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-4">
+                          <h3 className="text-white font-bold text-lg">{product.name}</h3>
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="w-full h-72 bg-gray-200 flex items-center justify-center">
+                        <span className="text-gray-400 text-lg">{product.name}</span>
                       </div>
                     )}
                     <CardContent className="p-6">
-                      <h4 className="font-semibold text-gray-800 text-lg mb-2">{product.name}</h4>
-                      <p className="text-gray-600 text-sm mb-4 line-clamp-3">{product.description}</p>
-                      <div className="flex justify-between items-center">
-                        <span className="text-2xl font-bold text-primary">${product.price}</span>
-                        <Button 
-                          size="sm"
-                          className="bg-primary text-white hover:bg-primary/90"
-                          onClick={(e) => {
-                            e.preventDefault();
-                            e.stopPropagation();
-                            handleAddToCart(product);
-                          }}
-                          disabled={product.stock === 0}
-                        >
-                          <ShoppingCart className="h-4 w-4" />
-                        </Button>
-                      </div>
-                      <div className="mt-3 flex items-center">
-                        <span className="text-sm text-gray-500">Stock: </span>
-                        <span className={`text-sm font-medium ml-1 ${
-                          product.stock > 0 ? 'text-primary' : 'text-red-500'
-                        }`}>
-                          {product.stock > 0 ? `${product.stock} available` : 'Out of stock'}
-                        </span>
+                      {/* Flower name prominently displayed */}
+                      <h4 className="font-bold text-gray-800 text-xl mb-3 text-center">{product.name}</h4>
+                      <p className="text-gray-600 text-sm mb-4 line-clamp-2 text-center">{product.description}</p>
+                      
+                      {/* Shopping details in a compact layout */}
+                      <div className="space-y-3">
+                        <div className="flex justify-between items-center">
+                          <span className="text-xl font-bold text-primary">${product.price}</span>
+                          <Button 
+                            size="sm"
+                            className="bg-primary text-white hover:bg-primary/90"
+                            onClick={(e) => {
+                              e.preventDefault();
+                              e.stopPropagation();
+                              handleAddToCart(product);
+                            }}
+                            disabled={product.stock === 0}
+                          >
+                            <ShoppingCart className="h-4 w-4" />
+                          </Button>
+                        </div>
+                        <div className="text-center">
+                          <span className={`text-sm font-medium ${
+                            product.stock > 0 ? 'text-primary' : 'text-red-500'
+                          }`}>
+                            {product.stock > 0 ? `${product.stock} available` : 'Out of stock'}
+                          </span>
+                        </div>
                       </div>
                     </CardContent>
                   </Card>
