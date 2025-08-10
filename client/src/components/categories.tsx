@@ -5,7 +5,7 @@ const categories = [
   {
     name: "Outdoor Flowers",
     description: "Beautiful blooms for your garden",
-    image: "https://images.unsplash.com/photo-1487700160041-babef9c3cb55?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300",
+    image: "/assets/IMG_4844_1754806344980.JPG",
     slug: "outdoor flowers"
   },
   {

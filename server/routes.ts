@@ -47,6 +47,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Serve attached assets
   app.use("/assets", express.static("attached_assets"));
+  
+  // Also serve attached assets from the original path for backward compatibility
+  app.use("/attached_assets", express.static("attached_assets"));
 
   // Serve public objects
   app.get("/public-objects/:filePath(*)", async (req, res) => {

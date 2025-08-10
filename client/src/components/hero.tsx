@@ -6,7 +6,7 @@ export default function Hero() {
       <div 
         className="absolute inset-0 bg-cover bg-center" 
         style={{
-          backgroundImage: "url('/attached_assets/IMG_4926_1754261024212.JPG')"
+          backgroundImage: "url('/assets/IMG_4844_1754806344980.JPG')"
         }}
       />
       <div className="absolute inset-0 bg-black bg-opacity-40" />
