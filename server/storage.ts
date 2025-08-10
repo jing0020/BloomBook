@@ -41,7 +41,8 @@ export class MemStorage implements IStorage {
         price: "12.99",
         category: "outdoor flowers",
         stock: 25,
-        images: ["https://images.unsplash.com/photo-1470509037663-253afd7f0f51?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400"]
+        images: ["https://images.unsplash.com/photo-1470509037663-253afd7f0f51?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400"],
+        coverImageIndex: 0
       },
       {
         name: "Petunia Hanging Basket",
@@ -49,7 +50,8 @@ export class MemStorage implements IStorage {
         price: "28.99",
         category: "outdoor flowers",
         stock: 8,
-        images: ["https://images.unsplash.com/photo-1487700160041-babef9c3cb55?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400"]
+        images: ["https://images.unsplash.com/photo-1487700160041-babef9c3cb55?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400"],
+        coverImageIndex: 0
       },
       {
         name: "Strawberry Plant",
@@ -57,7 +59,8 @@ export class MemStorage implements IStorage {
         price: "18.99",
         category: "fruit plants",
         stock: 15,
-        images: ["https://images.unsplash.com/photo-1587132976302-c0e4b7abe6a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400"]
+        images: ["https://images.unsplash.com/photo-1587132976302-c0e4b7abe6a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400"],
+        coverImageIndex: 0
       },
       {
         name: "Blueberry Bush",
@@ -65,7 +68,8 @@ export class MemStorage implements IStorage {
         price: "35.99",
         category: "fruit plants",
         stock: 12,
-        images: ["https://images.unsplash.com/photo-1498579150354-977475b7ea0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400"]
+        images: ["https://images.unsplash.com/photo-1498579150354-977475b7ea0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400"],
+        coverImageIndex: 0
       },
       {
         name: "Marigold Mix",
@@ -73,7 +77,8 @@ export class MemStorage implements IStorage {
         price: "15.99",
         category: "outdoor flowers",
         stock: 20,
-        images: ["https://images.unsplash.com/photo-1441974231531-c6227db76b6e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400"]
+        images: ["https://images.unsplash.com/photo-1441974231531-c6227db76b6e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400"],
+        coverImageIndex: 0
       },
       {
         name: "Apple Tree Sapling",
@@ -81,7 +86,8 @@ export class MemStorage implements IStorage {
         price: "45.99",
         category: "fruit plants",
         stock: 6,
-        images: ["https://images.unsplash.com/photo-1570197788417-0e82375c9371?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400"]
+        images: ["https://images.unsplash.com/photo-1570197788417-0e82375c9371?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400"],
+        coverImageIndex: 0
       }
     ];
 
@@ -123,6 +129,7 @@ export class MemStorage implements IStorage {
       createdAt: new Date(),
       stock: insertProduct.stock || 0,
       images: insertProduct.images as string[],
+      coverImageIndex: insertProduct.coverImageIndex !== undefined ? insertProduct.coverImageIndex : 0,
     };
     this.products.set(id, product);
     return product;
@@ -137,6 +144,7 @@ export class MemStorage implements IStorage {
       ...updates,
       stock: updates.stock !== undefined ? updates.stock : product.stock,
       images: updates.images !== undefined ? updates.images as string[] : product.images,
+      coverImageIndex: updates.coverImageIndex !== undefined ? updates.coverImageIndex : product.coverImageIndex,
     };
     this.products.set(id, updatedProduct);
     return updatedProduct;
