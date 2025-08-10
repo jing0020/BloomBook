@@ -132,7 +132,7 @@ export default function CategoryPage() {
                     {product.images.length > 0 ? (
                       <div className="relative overflow-hidden">
                         <img 
-                          src={getImageUrl(product.images[0])} 
+                          src={getImageUrl(product.images[product.coverImageIndex || 0])} 
                           alt={`${product.name} - Beautiful flower`}
                           className="w-full h-72 object-cover group-hover:scale-105 transition-transform duration-300"
                           loading="lazy"

@@ -25,6 +25,7 @@ import { format } from "date-fns";
 export default function Admin() {
   const { toast } = useToast();
   const [imageUrls, setImageUrls] = useState<string[]>([]);
+  const [coverImageIndex, setCoverImageIndex] = useState<number>(0);
 
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
   const [activeTab, setActiveTab] = useState("products");
@@ -59,6 +60,7 @@ export default function Admin() {
       queryClient.invalidateQueries({ queryKey: ["/api/products"] });
       form.reset();
       setImageUrls([]);
+      setCoverImageIndex(0);
       toast({
         title: "Success",
         description: "Product created successfully!",
@@ -103,6 +105,7 @@ export default function Admin() {
       setEditingProduct(null);
       form.reset();
       setImageUrls([]);
+      setCoverImageIndex(0);
       toast({
         title: "Success",
         description: "Product updated successfully!",
@@ -121,6 +124,7 @@ export default function Admin() {
     const productData = {
       ...data,
       images: imageUrls,
+      coverImageIndex: Math.min(coverImageIndex, imageUrls.length - 1), // Ensure index is valid
     };
 
     if (editingProduct) {
@@ -136,6 +140,7 @@ export default function Admin() {
   const startEditProduct = (product: Product) => {
     setEditingProduct(product);
     setImageUrls(product.images);
+    setCoverImageIndex(product.coverImageIndex || 0);
     form.reset({
       name: product.name,
       description: product.description,
@@ -149,6 +154,7 @@ export default function Admin() {
   const cancelEdit = () => {
     setEditingProduct(null);
     setImageUrls([]);
+    setCoverImageIndex(0);
     form.reset();
   };
 
@@ -220,7 +226,21 @@ export default function Admin() {
   };
 
   const removeImageUrl = (index: number) => {
-    setImageUrls(imageUrls.filter((_, i) => i !== index));
+    const newImageUrls = imageUrls.filter((_, i) => i !== index);
+    setImageUrls(newImageUrls);
+    
+    // Adjust cover image index if necessary
+    if (coverImageIndex >= newImageUrls.length) {
+      setCoverImageIndex(Math.max(0, newImageUrls.length - 1));
+    } else if (coverImageIndex === index) {
+      setCoverImageIndex(0);
+    } else if (coverImageIndex > index) {
+      setCoverImageIndex(coverImageIndex - 1);
+    }
+  };
+
+  const setCoverImage = (index: number) => {
+    setCoverImageIndex(index);
   };
 
   return (
@@ -396,18 +416,41 @@ export default function Admin() {
                       </div>
                       {imageUrls.length > 0 && (
                         <div className="mt-4 space-y-2">
+                          <div className="text-sm font-medium text-gray-700 mb-2">
+                            Product Images {imageUrls.length > 1 && `(${imageUrls.length} total)`}
+                          </div>
                           {imageUrls.map((url, index) => (
-                            <div key={index} className="flex items-center gap-2 p-2 bg-gray-50 rounded">
+                            <div key={index} className={`flex items-center gap-2 p-2 rounded border ${
+                              index === coverImageIndex ? 'bg-blue-50 border-blue-200' : 'bg-gray-50 border-gray-200'
+                            }`}>
                               <img src={url} alt="" className="w-12 h-12 object-cover rounded" />
-                              <span className="flex-1 text-sm truncate">{url}</span>
-                              <Button
-                                type="button"
-                                variant="ghost"
-                                size="sm"
-                                onClick={() => removeImageUrl(index)}
-                              >
-                                <Trash2 className="h-4 w-4" />
-                              </Button>
+                              <div className="flex-1">
+                                <div className="text-sm truncate">{url.split('/').pop()}</div>
+                                {index === coverImageIndex && (
+                                  <div className="text-xs text-blue-600 font-medium">Cover Image</div>
+                                )}
+                              </div>
+                              <div className="flex gap-1">
+                                {index !== coverImageIndex && imageUrls.length > 1 && (
+                                  <Button
+                                    type="button"
+                                    variant="outline"
+                                    size="sm"
+                                    onClick={() => setCoverImage(index)}
+                                    className="text-xs px-2"
+                                  >
+                                    Set Cover
+                                  </Button>
+                                )}
+                                <Button
+                                  type="button"
+                                  variant="ghost"
+                                  size="sm"
+                                  onClick={() => removeImageUrl(index)}
+                                >
+                                  <Trash2 className="h-4 w-4" />
+                                </Button>
+                              </div>
                             </div>
                           ))}
                         </div>
@@ -443,11 +486,18 @@ export default function Admin() {
                   {products?.map((product) => (
                     <div key={product.id} className="flex items-center gap-4 p-4 border rounded-lg">
                       {product.images.length > 0 && (
-                        <img 
-                          src={product.images[0]} 
-                          alt={product.name}
-                          className="w-16 h-16 object-cover rounded-lg"
-                        />
+                        <div className="relative">
+                          <img 
+                            src={product.images[product.coverImageIndex || 0]} 
+                            alt={product.name}
+                            className="w-16 h-16 object-cover rounded-lg"
+                          />
+                          {product.images.length > 1 && (
+                            <div className="absolute -bottom-1 -right-1 bg-blue-600 text-white text-xs px-1 py-0.5 rounded text-center min-w-[16px]">
+                              {product.images.length}
+                            </div>
+                          )}
+                        </div>
                       )}
                       <div className="flex-1">
                         <h4 className="font-medium">{product.name}</h4>

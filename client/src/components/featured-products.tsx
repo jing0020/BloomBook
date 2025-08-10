@@ -59,7 +59,7 @@ export default function FeaturedProducts() {
                 {product.images.length > 0 && (
                   <div className="relative">
                     <img 
-                      src={product.images[0]} 
+                      src={product.images[product.coverImageIndex || 0]} 
                       alt={product.name}
                       className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
                     />

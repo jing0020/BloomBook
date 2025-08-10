@@ -11,6 +11,7 @@ export const products = pgTable("products", {
   category: text("category").notNull(),
   stock: integer("stock").notNull().default(0),
   images: jsonb("images").$type<string[]>().notNull().default([]),
+  coverImageIndex: integer("cover_image_index").notNull().default(0),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
