@@ -39,6 +39,7 @@ export const insertProductSchema = createInsertSchema(products).omit({
   createdAt: true,
 }).extend({
   category: z.string().min(1, "Category is required"),
+  price: z.string().min(1, "Price is required").refine((val) => !isNaN(Number(val)), "Price must be a valid number"),
 });
 
 export const insertOrderSchema = createInsertSchema(orders).omit({

@@ -44,7 +44,7 @@ export default function Admin() {
     defaultValues: {
       name: "",
       description: "",
-      price: "",
+      price: "0",
       category: "outdoor flowers",
       stock: 0,
       images: [],
@@ -62,7 +62,7 @@ export default function Admin() {
       form.reset({
         name: "",
         description: "",
-        price: "",
+        price: "0",
         category: "outdoor flowers",
         stock: 0,
         images: [],
@@ -115,7 +115,7 @@ export default function Admin() {
       form.reset({
         name: "",
         description: "",
-        price: "",
+        price: "0",
         category: "outdoor flowers",
         stock: 0,
         images: [],
@@ -140,8 +140,20 @@ export default function Admin() {
 
 
   const onSubmit = (data: InsertProduct) => {
+    // Validate and convert price to decimal string
+    const price = data.price?.toString().trim();
+    if (!price || isNaN(Number(price))) {
+      toast({
+        title: "Validation Error",
+        description: "Please enter a valid price",
+        variant: "destructive",
+      });
+      return;
+    }
+
     const productData = {
       ...data,
+      price: price,
       images: imageUrls,
       coverImageIndex: Math.min(coverImageIndex, imageUrls.length - 1), // Ensure index is valid
     };
@@ -177,7 +189,7 @@ export default function Admin() {
     form.reset({
       name: "",
       description: "",
-      price: "",
+      price: "0",
       category: "outdoor flowers",
       stock: 0,
       images: [],
