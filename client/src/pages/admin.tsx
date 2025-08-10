@@ -100,16 +100,28 @@ export default function Admin() {
       const response = await apiRequest("PUT", `/api/products/${id}`, data);
       return response.json();
     },
-    onSuccess: () => {
+    onSuccess: (updatedProduct) => {
       queryClient.invalidateQueries({ queryKey: ["/api/products"] });
-      setEditingProduct(null);
-      form.reset();
-      setImageUrls([]);
-      setCoverImageIndex(0);
-      toast({
-        title: "Success",
-        description: "Product updated successfully!",
-      });
+      
+      if (isManualSubmission) {
+        // Manual form submission - reset everything
+        setEditingProduct(null);
+        form.reset();
+        setImageUrls([]);
+        setCoverImageIndex(0);
+        setIsManualSubmission(false);
+        toast({
+          title: "Success",
+          description: "Product updated successfully!",
+        });
+      } else {
+        // Auto-save during editing - just update state and show subtle feedback
+        setEditingProduct(updatedProduct);
+        toast({
+          title: "Changes saved",
+          description: "Product changes saved automatically!",
+        });
+      }
     },
     onError: () => {
       toast({
@@ -120,6 +132,9 @@ export default function Admin() {
     },
   });
 
+  // Add a flag to track manual vs auto submissions
+  const [isManualSubmission, setIsManualSubmission] = useState(false);
+
   const onSubmit = (data: InsertProduct) => {
     const productData = {
       ...data,
@@ -128,6 +143,7 @@ export default function Admin() {
     };
 
     if (editingProduct) {
+      setIsManualSubmission(true); // Mark as manual submission
       updateProductMutation.mutate({
         id: editingProduct.id,
         data: productData,
@@ -161,7 +177,26 @@ export default function Admin() {
   const handleImageUrlAdd = () => {
     const url = prompt("Enter image URL:");
     if (url) {
-      setImageUrls([...imageUrls, url]);
+      const newImageUrls = [...imageUrls, url];
+      setImageUrls(newImageUrls);
+      
+      // If editing a product, immediately save the updated images
+      if (editingProduct) {
+        const productData = {
+          name: form.getValues('name'),
+          description: form.getValues('description'),
+          price: form.getValues('price'),
+          category: form.getValues('category'),
+          stock: form.getValues('stock'),
+          images: newImageUrls,
+          coverImageIndex: coverImageIndex,
+        };
+        
+        updateProductMutation.mutate({
+          id: editingProduct.id,
+          data: productData,
+        });
+      }
     }
   };
 
@@ -201,14 +236,54 @@ export default function Admin() {
         
         if (response.ok) {
           const { imagePath } = await response.json();
-          setImageUrls([...imageUrls, imagePath]);
+          const newImageUrls = [...imageUrls, imagePath];
+          setImageUrls(newImageUrls);
+          
+          // If editing a product, immediately save the updated images
+          if (editingProduct) {
+            const productData = {
+              name: form.getValues('name'),
+              description: form.getValues('description'),
+              price: form.getValues('price'),
+              category: form.getValues('category'),
+              stock: form.getValues('stock'),
+              images: newImageUrls,
+              coverImageIndex: coverImageIndex,
+            };
+            
+            updateProductMutation.mutate({
+              id: editingProduct.id,
+              data: productData,
+            });
+          }
+          
           toast({
             title: "Success", 
             description: "Image uploaded successfully!",
           });
         } else {
           // Fallback: use the upload URL directly
-          setImageUrls([...imageUrls, uploadURL]);
+          const newImageUrls = [...imageUrls, uploadURL];
+          setImageUrls(newImageUrls);
+          
+          // If editing a product, save the updated images
+          if (editingProduct) {
+            const productData = {
+              name: form.getValues('name'),
+              description: form.getValues('description'),
+              price: form.getValues('price'),
+              category: form.getValues('category'),
+              stock: form.getValues('stock'),
+              images: newImageUrls,
+              coverImageIndex: coverImageIndex,
+            };
+            
+            updateProductMutation.mutate({
+              id: editingProduct.id,
+              data: productData,
+            });
+          }
+          
           toast({
             title: "Success",
             description: "Image uploaded successfully!",
@@ -216,7 +291,27 @@ export default function Admin() {
         }
       } catch (error) {
         // Fallback: use the upload URL directly
-        setImageUrls([...imageUrls, uploadURL]);
+        const newImageUrls = [...imageUrls, uploadURL];
+        setImageUrls(newImageUrls);
+        
+        // If editing a product, save the updated images
+        if (editingProduct) {
+          const productData = {
+            name: form.getValues('name'),
+            description: form.getValues('description'),
+            price: form.getValues('price'),
+            category: form.getValues('category'),
+            stock: form.getValues('stock'),
+            images: newImageUrls,
+            coverImageIndex: coverImageIndex,
+          };
+          
+          updateProductMutation.mutate({
+            id: editingProduct.id,
+            data: productData,
+          });
+        }
+        
         toast({
           title: "Success",
           description: "Image uploaded successfully!",
@@ -230,17 +325,55 @@ export default function Admin() {
     setImageUrls(newImageUrls);
     
     // Adjust cover image index if necessary
+    let newCoverIndex = coverImageIndex;
     if (coverImageIndex >= newImageUrls.length) {
-      setCoverImageIndex(Math.max(0, newImageUrls.length - 1));
+      newCoverIndex = Math.max(0, newImageUrls.length - 1);
     } else if (coverImageIndex === index) {
-      setCoverImageIndex(0);
+      newCoverIndex = 0;
     } else if (coverImageIndex > index) {
-      setCoverImageIndex(coverImageIndex - 1);
+      newCoverIndex = coverImageIndex - 1;
+    }
+    setCoverImageIndex(newCoverIndex);
+    
+    // If editing a product, immediately save the updated images
+    if (editingProduct) {
+      const productData = {
+        name: form.getValues('name'),
+        description: form.getValues('description'),
+        price: form.getValues('price'),
+        category: form.getValues('category'),
+        stock: form.getValues('stock'),
+        images: newImageUrls,
+        coverImageIndex: newCoverIndex,
+      };
+      
+      updateProductMutation.mutate({
+        id: editingProduct.id,
+        data: productData,
+      });
     }
   };
 
   const setCoverImage = (index: number) => {
     setCoverImageIndex(index);
+    
+    // If editing a product, immediately save the updated cover index
+    if (editingProduct) {
+      const productData = {
+        name: form.getValues('name'),
+        description: form.getValues('description'),
+        price: form.getValues('price'),
+        category: form.getValues('category'),
+        stock: form.getValues('stock'),
+        images: imageUrls,
+        coverImageIndex: index,
+      };
+      
+      updateProductMutation.mutate({
+        id: editingProduct.id,
+        data: productData,
+      });
+    }
   };
 
   return (
@@ -392,6 +525,11 @@ export default function Admin() {
 
                   <div>
                     <label className="text-sm font-medium">Product Images</label>
+                    {editingProduct && (
+                      <p className="text-xs text-gray-500 mt-1">
+                        Changes are saved automatically when editing
+                      </p>
+                    )}
                     <div className="mt-2 space-y-2">
                       <div className="grid grid-cols-2 gap-2">
                         <ObjectUploader
