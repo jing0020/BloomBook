@@ -45,9 +45,10 @@ export default function Admin() {
       name: "",
       description: "",
       price: "",
-      category: "",
+      category: "outdoor flowers",
       stock: 0,
       images: [],
+      coverImageIndex: 0,
     },
   });
 
@@ -58,7 +59,15 @@ export default function Admin() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/products"] });
-      form.reset();
+      form.reset({
+        name: "",
+        description: "",
+        price: "",
+        category: "outdoor flowers",
+        stock: 0,
+        images: [],
+        coverImageIndex: 0,
+      });
       setImageUrls([]);
       setCoverImageIndex(0);
       toast({
@@ -103,7 +112,15 @@ export default function Admin() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/products"] });
       setEditingProduct(null);
-      form.reset();
+      form.reset({
+        name: "",
+        description: "",
+        price: "",
+        category: "outdoor flowers",
+        stock: 0,
+        images: [],
+        coverImageIndex: 0,
+      });
       setImageUrls([]);
       setCoverImageIndex(0);
       toast({
@@ -157,7 +174,15 @@ export default function Admin() {
     setEditingProduct(null);
     setImageUrls([]);
     setCoverImageIndex(0);
-    form.reset();
+    form.reset({
+      name: "",
+      description: "",
+      price: "",
+      category: "outdoor flowers",
+      stock: 0,
+      images: [],
+      coverImageIndex: 0,
+    });
   };
 
   const handleImageUrlAdd = () => {
@@ -191,54 +216,43 @@ export default function Admin() {
 
   const handleUploadComplete = async (result: any) => {
     if (result.successful && result.successful.length > 0) {
-      const uploadedFile = result.successful[0];
-      const uploadURL = uploadedFile.uploadURL.split('?')[0]; // Remove query params
+      const newImagePaths: string[] = [];
       
-      try {
-        // Notify server about the uploaded image to get proper serving path
-        const response = await fetch('/api/objects/process-upload', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({ uploadURL }),
-        });
+      // Process all uploaded files
+      for (const uploadedFile of result.successful) {
+        const uploadURL = uploadedFile.uploadURL.split('?')[0]; // Remove query params
         
-        if (response.ok) {
-          const { imagePath } = await response.json();
-          const newImageUrls = [...imageUrls, imagePath];
-          setImageUrls(newImageUrls);
-          
-
-          
-          toast({
-            title: "Success", 
-            description: "Image uploaded successfully!",
+        try {
+          // Notify server about the uploaded image to get proper serving path
+          const response = await fetch('/api/objects/process-upload', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ uploadURL }),
           });
-        } else {
+          
+          if (response.ok) {
+            const { imagePath } = await response.json();
+            newImagePaths.push(imagePath);
+          } else {
+            // Fallback: use the upload URL directly
+            newImagePaths.push(uploadURL);
+          }
+        } catch (error) {
           // Fallback: use the upload URL directly
-          const newImageUrls = [...imageUrls, uploadURL];
-          setImageUrls(newImageUrls);
-          
-
-          
-          toast({
-            title: "Success",
-            description: "Image uploaded successfully!",
-          });
+          newImagePaths.push(uploadURL);
         }
-      } catch (error) {
-        // Fallback: use the upload URL directly
-        const newImageUrls = [...imageUrls, uploadURL];
-        setImageUrls(newImageUrls);
-        
-
-        
-        toast({
-          title: "Success",
-          description: "Image uploaded successfully!",
-        });
       }
+      
+      // Add all new images to the current list
+      const updatedImageUrls = [...imageUrls, ...newImagePaths];
+      setImageUrls(updatedImageUrls);
+      
+      toast({
+        title: "Success",
+        description: `${newImagePaths.length} image(s) uploaded successfully!`,
+      });
     }
   };
 
@@ -419,14 +433,14 @@ export default function Admin() {
                     <div className="mt-2 space-y-2">
                       <div className="grid grid-cols-2 gap-2">
                         <ObjectUploader
-                          maxNumberOfFiles={1}
+                          maxNumberOfFiles={5}
                           maxFileSize={10485760}
                           onGetUploadParameters={handleGetUploadParameters}
                           onComplete={handleUploadComplete}
                           buttonClassName="w-full"
                         >
                           <Upload className="h-4 w-4 mr-2" />
-                          Upload Image
+                          Upload Images (up to 5)
                         </ObjectUploader>
                         <Button 
                           type="button" 

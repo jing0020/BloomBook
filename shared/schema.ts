@@ -37,6 +37,8 @@ export const orders = pgTable("orders", {
 export const insertProductSchema = createInsertSchema(products).omit({
   id: true,
   createdAt: true,
+}).extend({
+  category: z.string().min(1, "Category is required"),
 });
 
 export const insertOrderSchema = createInsertSchema(orders).omit({
