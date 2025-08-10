@@ -3,7 +3,9 @@ import { useQuery, useMutation } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Link } from "wouter";
-import { ArrowLeft, Upload, Trash2, Edit, Calendar, Package, ShoppingBag } from "lucide-react";
+import { ArrowLeft, Upload, Trash2, Edit, Calendar, Package, ShoppingBag, LogOut } from "lucide-react";
+import { useAuth } from "@/hooks/useAuth";
+import ProtectedRoute from "@/components/protected-route";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -22,8 +24,9 @@ import PickupCalendar from "@/components/pickup-calendar";
 import { ObjectUploader } from "@/components/ObjectUploader";
 import { format } from "date-fns";
 
-export default function Admin() {
+function AdminContent() {
   const { toast } = useToast();
+  const { user, logout } = useAuth();
   const [imageUrls, setImageUrls] = useState<string[]>([]);
   const [coverImageIndex, setCoverImageIndex] = useState<number>(0);
 
@@ -316,6 +319,15 @@ export default function Admin() {
                 </Button>
               </Link>
               <h1 className="text-xl font-bold text-gray-800">Admin Panel</h1>
+            </div>
+            <div className="flex items-center gap-4">
+              <span className="text-sm text-gray-600">
+                Welcome, {user?.username}
+              </span>
+              <Button variant="outline" onClick={logout}>
+                <LogOut className="w-4 h-4 mr-2" />
+                Logout
+              </Button>
             </div>
           </div>
         </div>
@@ -641,5 +653,13 @@ export default function Admin() {
         </Tabs>
       </div>
     </div>
+  );
+}
+
+export default function Admin() {
+  return (
+    <ProtectedRoute requireAdmin>
+      <AdminContent />
+    </ProtectedRoute>
   );
 }

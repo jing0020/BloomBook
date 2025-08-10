@@ -2,11 +2,13 @@ import { Link, useLocation } from "wouter";
 import { ShoppingCart, Menu, Leaf } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useCartStore } from "@/lib/cart-store";
+import { useAuth } from "@/hooks/useAuth";
 
 export default function Header() {
   const { toggleCart, getTotalItems } = useCartStore();
   const totalItems = getTotalItems();
   const [location] = useLocation();
+  const { isAdmin } = useAuth();
 
   const handleCategoriesClick = (e: React.MouseEvent) => {
     if (location === '/') {
@@ -61,11 +63,13 @@ export default function Header() {
                 </span>
               )}
             </Button>
-            <Link href="/admin">
-              <Button className="bg-primary text-white hover:bg-primary/90">
-                Admin
-              </Button>
-            </Link>
+            {isAdmin && (
+              <Link href="/admin">
+                <Button className="bg-primary text-white hover:bg-primary/90">
+                  Admin
+                </Button>
+              </Link>
+            )}
             <Button variant="ghost" size="sm" className="md:hidden">
               <Menu className="h-5 w-5" />
             </Button>

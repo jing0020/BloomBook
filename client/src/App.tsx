@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Home from "@/pages/home";
 import Admin from "@/pages/admin";
+import Login from "@/pages/login";
 import CategoryPage from "@/pages/category";
 import AllPlantsPage from "@/pages/all-plants";
 import ProductDetailPage from "@/pages/product-detail";
@@ -16,6 +17,7 @@ function Router() {
     <Switch>
       <Route path="/" component={Home} />
       <Route path="/admin" component={Admin} />
+      <Route path="/login" component={Login} />
       <Route path="/category/:category" component={CategoryPage} />
       <Route path="/plants" component={AllPlantsPage} />
       <Route path="/product/:id" component={ProductDetailPage} />
