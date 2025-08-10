@@ -54,7 +54,7 @@ export default function CheckoutModal() {
     onSuccess: () => {
       toast({
         title: "Order Placed Successfully!",
-        description: "You will receive a confirmation email shortly.",
+        description: "Thank you for your order! Please arrive at the scheduled pickup time.",
       });
       clearCart();
       setIsOpen(false);
