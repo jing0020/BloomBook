@@ -27,6 +27,7 @@ export const orders = pgTable("orders", {
     quantity: number;
   }>>().notNull(),
   total: decimal("total", { precision: 10, scale: 2 }).notNull(),
+  deliveryMethod: text("delivery_method").notNull().default("pickup"),
   pickupDate: text("pickup_date").notNull(),
   pickupTime: text("pickup_time").notNull(),
   specialInstructions: text("special_instructions"),

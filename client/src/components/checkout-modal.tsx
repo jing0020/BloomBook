@@ -2,13 +2,15 @@ import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
-import { X } from "lucide-react";
+import { X, MapPin, Truck } from "lucide-react";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Label } from "@/components/ui/label";
 import { useCartStore } from "@/lib/cart-store";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
@@ -18,8 +20,9 @@ const orderFormSchema = z.object({
   customerName: z.string().min(1, "Name is required"),
   customerEmail: z.string().email("Valid email is required"),
   customerPhone: z.string().min(1, "Phone number is required"),
-  pickupDate: z.string().min(1, "Pickup date is required"),
-  pickupTime: z.string().min(1, "Pickup time is required"),
+  deliveryMethod: z.enum(["pickup", "shipping"]),
+  pickupDate: z.string().min(1, "Date is required"),
+  pickupTime: z.string().min(1, "Time is required"),
   specialInstructions: z.string().optional(),
 });
 
@@ -34,11 +37,14 @@ export default function CheckoutModal() {
       customerName: "",
       customerEmail: "",
       customerPhone: "",
+      deliveryMethod: "pickup",
       pickupDate: "",
       pickupTime: "",
       specialInstructions: "",
     },
   });
+
+  const deliveryMethod = form.watch("deliveryMethod");
 
   useEffect(() => {
     const handleOpenCheckout = () => setIsOpen(true);
@@ -52,9 +58,12 @@ export default function CheckoutModal() {
       return response.json();
     },
     onSuccess: () => {
+      const method = form.getValues("deliveryMethod");
       toast({
         title: "Order Placed Successfully!",
-        description: "Your order has been confirmed. Please arrive at your scheduled pickup time.",
+        description: method === "pickup" 
+          ? "Your order has been confirmed. Please arrive at your scheduled pickup time."
+          : "Your order has been confirmed. We'll ship your plants within 2-3 business days.",
       });
       clearCart();
       setIsOpen(false);
@@ -70,6 +79,7 @@ export default function CheckoutModal() {
   });
 
   const onSubmit = (data: z.infer<typeof orderFormSchema>) => {
+    const shippingFee = data.deliveryMethod === "shipping" ? 30 : 0;
     const orderData: InsertOrder = {
       ...data,
       items: items.map(item => ({
@@ -78,15 +88,15 @@ export default function CheckoutModal() {
         price: parseFloat(item.product.price),
         quantity: item.quantity,
       })),
-      total: (getTotalPrice() + 2.99).toFixed(2), // Add processing fee
+      total: (getTotalPrice() + shippingFee).toFixed(2),
     };
     
     createOrderMutation.mutate(orderData);
   };
 
   const total = getTotalPrice();
-  const processingFee = 2.99;
-  const finalTotal = total + processingFee;
+  const shippingFee = deliveryMethod === "shipping" ? 30 : 0;
+  const finalTotal = total + shippingFee;
 
   if (!isOpen) return null;
 
@@ -153,16 +163,68 @@ export default function CheckoutModal() {
                 </div>
               </div>
 
-              {/* Pickup Scheduling */}
+              {/* Delivery Method */}
               <div>
-                <h4 className="text-lg font-semibold mb-4">Schedule Pickup</h4>
+                <h4 className="text-lg font-semibold mb-4">Delivery Method</h4>
+                <FormField
+                  control={form.control}
+                  name="deliveryMethod"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormControl>
+                        <RadioGroup
+                          onValueChange={field.onChange}
+                          defaultValue={field.value}
+                          className="flex flex-col space-y-2"
+                        >
+                          <div className="flex items-center space-x-3 p-4 border rounded-lg hover:bg-gray-50">
+                            <RadioGroupItem value="pickup" id="pickup" />
+                            <Label htmlFor="pickup" className="flex items-center space-x-2 cursor-pointer flex-1">
+                              <MapPin className="h-4 w-4 text-primary" />
+                              <div>
+                                <div className="font-medium">Pickup at Nursery</div>
+                                <div className="text-sm text-gray-600">Free - Come to our location</div>
+                              </div>
+                            </Label>
+                            <div className="text-right">
+                              <div className="font-medium text-green-600">FREE</div>
+                            </div>
+                          </div>
+                          <div className="flex items-center space-x-3 p-4 border rounded-lg hover:bg-gray-50">
+                            <RadioGroupItem value="shipping" id="shipping" />
+                            <Label htmlFor="shipping" className="flex items-center space-x-2 cursor-pointer flex-1">
+                              <Truck className="h-4 w-4 text-primary" />
+                              <div>
+                                <div className="font-medium">Ship to Address</div>
+                                <div className="text-sm text-gray-600">Delivery within 2-3 business days</div>
+                              </div>
+                            </Label>
+                            <div className="text-right">
+                              <div className="font-medium text-primary">$30.00</div>
+                            </div>
+                          </div>
+                        </RadioGroup>
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+
+              {/* Date/Time Scheduling */}
+              <div>
+                <h4 className="text-lg font-semibold mb-4">
+                  {deliveryMethod === "pickup" ? "Schedule Pickup" : "Preferred Delivery"}
+                </h4>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <FormField
                     control={form.control}
                     name="pickupDate"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Pickup Date *</FormLabel>
+                        <FormLabel>
+                          {deliveryMethod === "pickup" ? "Pickup Date *" : "Preferred Delivery Date *"}
+                        </FormLabel>
                         <FormControl>
                           <Input type="date" {...field} min={new Date().toISOString().split('T')[0]} />
                         </FormControl>
@@ -175,7 +237,9 @@ export default function CheckoutModal() {
                     name="pickupTime"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Preferred Time *</FormLabel>
+                        <FormLabel>
+                          {deliveryMethod === "pickup" ? "Preferred Time *" : "Time Window *"}
+                        </FormLabel>
                         <Select onValueChange={field.onChange} defaultValue={field.value}>
                           <FormControl>
                             <SelectTrigger>
@@ -225,8 +289,8 @@ export default function CheckoutModal() {
                     <span>${total.toFixed(2)}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span>Processing Fee:</span>
-                    <span>${processingFee.toFixed(2)}</span>
+                    <span>{deliveryMethod === "pickup" ? "Pickup:" : "Shipping:"}</span>
+                    <span>{deliveryMethod === "pickup" ? "FREE" : `$${shippingFee.toFixed(2)}`}</span>
                   </div>
                   <div className="border-t pt-2 mt-2">
                     <div className="flex justify-between font-bold text-lg">

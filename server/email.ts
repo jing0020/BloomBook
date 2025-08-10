@@ -60,21 +60,27 @@ export function generateOrderConfirmationEmail(order: any): EmailParams {
       
       <p><strong>Total: $${order.total}</strong></p>
       
-      <h3>Pickup Information:</h3>
+      <h3>${order.deliveryMethod === "pickup" ? "Pickup Information:" : "Delivery Information:"}</h3>
       <p>
         <strong>Date:</strong> ${new Date(order.pickupDate).toLocaleDateString()}<br>
         <strong>Time:</strong> ${order.pickupTime}<br>
-        <strong>Location:</strong> Green Thumb Nursery, 123 Garden Lane
+        ${order.deliveryMethod === "pickup" 
+          ? "<strong>Location:</strong> Xu's Nursery, Fremont, CA" 
+          : "<strong>Delivery:</strong> We'll ship your plants within 2-3 business days"
+        }
       </p>
       
       ${order.notes ? `<p><strong>Special Instructions:</strong> ${order.notes}</p>` : ''}
       
-      <p>We'll send you updates as we prepare your order. Please bring a valid ID when picking up your plants.</p>
+      <p>We'll send you updates as we prepare your order. ${order.deliveryMethod === "pickup" 
+        ? "Please bring a valid ID when picking up your plants." 
+        : "We'll provide tracking information once your plants are shipped."
+      }</p>
       
       <p>If you have any questions, feel free to contact us.</p>
       
       <p>Happy gardening!<br>
-      The Green Thumb Nursery Team</p>
+      The Xu's Nursery Team</p>
     </div>
   `;
 
@@ -90,25 +96,31 @@ ${order.items.map((item: any) => `${item.name} - Quantity: ${item.quantity} - $$
 
 Total: $${order.total}
 
-Pickup Information:
+${order.deliveryMethod === "pickup" ? "Pickup Information:" : "Delivery Information:"}
 Date: ${new Date(order.pickupDate).toLocaleDateString()}
 Time: ${order.pickupTime}
-Location: Green Thumb Nursery, 123 Garden Lane
+${order.deliveryMethod === "pickup" 
+  ? "Location: Xu's Nursery, Fremont, CA" 
+  : "Delivery: We'll ship your plants within 2-3 business days"
+}
 
 ${order.notes ? `Special Instructions: ${order.notes}` : ''}
 
-We'll send you updates as we prepare your order. Please bring a valid ID when picking up your plants.
+We'll send you updates as we prepare your order. ${order.deliveryMethod === "pickup" 
+  ? "Please bring a valid ID when picking up your plants." 
+  : "We'll provide tracking information once your plants are shipped."
+}
 
 If you have any questions, feel free to contact us.
 
 Happy gardening!
-The Green Thumb Nursery Team
+The Xu's Nursery Team
   `;
 
   return {
     to: order.customerEmail,
     from: 'yingjing.work@gmail.com', // Must be verified in SendGrid
-    subject: `Order Confirmation - Pickup on ${new Date(order.pickupDate).toLocaleDateString()}`,
+    subject: `Order Confirmation - ${order.deliveryMethod === "pickup" ? "Pickup" : "Delivery"} on ${new Date(order.pickupDate).toLocaleDateString()}`,
     text,
     html,
   };
