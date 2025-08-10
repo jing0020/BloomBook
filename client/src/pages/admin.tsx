@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -51,6 +51,11 @@ export default function Admin() {
       coverImageIndex: 0,
     },
   });
+
+  // Keep form images field synchronized with imageUrls state
+  useEffect(() => {
+    form.setValue('images', imageUrls, { shouldDirty: false });
+  }, [imageUrls, form]);
 
   const createProductMutation = useMutation({
     mutationFn: async (data: InsertProduct) => {
@@ -203,7 +208,8 @@ export default function Admin() {
       const newImageUrls = [...imageUrls, url];
       setImageUrls(newImageUrls);
       
-
+      // Update the form's images field to keep it in sync
+      form.setValue('images', newImageUrls, { shouldDirty: false });
     }
   };
 
@@ -261,6 +267,10 @@ export default function Admin() {
       const updatedImageUrls = [...imageUrls, ...newImagePaths];
       setImageUrls(updatedImageUrls);
       
+      // Update the form's images field to keep it in sync
+      const currentFormValues = form.getValues();
+      form.setValue('images', updatedImageUrls, { shouldDirty: false });
+      
       toast({
         title: "Success",
         description: `${newImagePaths.length} image(s) uploaded successfully!`,
@@ -283,7 +293,8 @@ export default function Admin() {
     }
     setCoverImageIndex(newCoverIndex);
     
-
+    // Update the form's images field to keep it in sync
+    form.setValue('images', newImageUrls, { shouldDirty: false });
   };
 
   const setCoverImage = (index: number) => {
