@@ -97,9 +97,9 @@ export default function ProductDetailPage() {
           <div className="container mx-auto px-4 text-center">
             <h1 className="text-2xl font-bold text-gray-800 mb-4">Product Not Found</h1>
             <p className="text-gray-600 mb-8">The product you're looking for doesn't exist.</p>
-            <Link href="/">
+            <Link href="/plants">
               <Button className="bg-primary text-white hover:bg-primary/90">
-                Return to Home
+                Browse All Plants
               </Button>
             </Link>
           </div>
@@ -116,10 +116,10 @@ export default function ProductDetailPage() {
       <main className="py-8">
         <div className="container mx-auto px-4">
           <div className="flex items-center gap-4 mb-8">
-            <Link href="/">
+            <Link href={`/category/${encodeURIComponent(product.category)}`}>
               <Button variant="ghost" size="sm">
                 <ArrowLeft className="h-4 w-4 mr-2" />
-                Back to Home
+                Back to {product.category.charAt(0).toUpperCase() + product.category.slice(1)}
               </Button>
             </Link>
           </div>
