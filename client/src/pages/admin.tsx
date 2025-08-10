@@ -180,8 +180,9 @@ export default function Admin() {
       const newImageUrls = [...imageUrls, url];
       setImageUrls(newImageUrls);
       
-      // If editing a product, immediately save the updated images
+      // If editing a product, immediately save the updated images (auto-save)
       if (editingProduct) {
+        setIsManualSubmission(false); // Mark as auto-save
         const productData = {
           name: form.getValues('name'),
           description: form.getValues('description'),
@@ -239,8 +240,9 @@ export default function Admin() {
           const newImageUrls = [...imageUrls, imagePath];
           setImageUrls(newImageUrls);
           
-          // If editing a product, immediately save the updated images
+          // If editing a product, immediately save the updated images (auto-save)
           if (editingProduct) {
+            setIsManualSubmission(false); // Mark as auto-save
             const productData = {
               name: form.getValues('name'),
               description: form.getValues('description'),
@@ -266,8 +268,9 @@ export default function Admin() {
           const newImageUrls = [...imageUrls, uploadURL];
           setImageUrls(newImageUrls);
           
-          // If editing a product, save the updated images
+          // If editing a product, save the updated images (auto-save)
           if (editingProduct) {
+            setIsManualSubmission(false); // Mark as auto-save
             const productData = {
               name: form.getValues('name'),
               description: form.getValues('description'),
@@ -294,8 +297,9 @@ export default function Admin() {
         const newImageUrls = [...imageUrls, uploadURL];
         setImageUrls(newImageUrls);
         
-        // If editing a product, save the updated images
+        // If editing a product, save the updated images (auto-save)
         if (editingProduct) {
+          setIsManualSubmission(false); // Mark as auto-save
           const productData = {
             name: form.getValues('name'),
             description: form.getValues('description'),
@@ -335,8 +339,9 @@ export default function Admin() {
     }
     setCoverImageIndex(newCoverIndex);
     
-    // If editing a product, immediately save the updated images
+    // If editing a product, immediately save the updated images (auto-save)
     if (editingProduct) {
+      setIsManualSubmission(false); // Mark as auto-save
       const productData = {
         name: form.getValues('name'),
         description: form.getValues('description'),
@@ -357,8 +362,9 @@ export default function Admin() {
   const setCoverImage = (index: number) => {
     setCoverImageIndex(index);
     
-    // If editing a product, immediately save the updated cover index
+    // If editing a product, immediately save the updated cover index (auto-save)
     if (editingProduct) {
+      setIsManualSubmission(false); // Mark as auto-save
       const productData = {
         name: form.getValues('name'),
         description: form.getValues('description'),
