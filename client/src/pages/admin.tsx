@@ -116,6 +116,26 @@ function AdminContent() {
     },
   });
 
+  const translateProductMutation = useMutation({
+    mutationFn: async (id: string) => {
+      await apiRequest("POST", `/api/products/${id}/translate`);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/products"] });
+      toast({
+        title: "Success",
+        description: "Product translated to Chinese successfully!",
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Error",
+        description: "Failed to translate product",
+        variant: "destructive",
+      });
+    },
+  });
+
   const updateProductMutation = useMutation({
     mutationFn: async ({ id, data }: { id: string; data: InsertProduct }) => {
       const response = await apiRequest("PUT", `/api/products/${id}`, data);
@@ -589,6 +609,15 @@ function AdminContent() {
                           onClick={() => startEditProduct(product)}
                         >
                           <Edit className="h-4 w-4" />
+                        </Button>
+                        <Button
+                          variant="secondary"
+                          size="sm"
+                          onClick={() => translateProductMutation.mutate(product.id)}
+                          disabled={translateProductMutation.isPending}
+                          title="Translate to Chinese"
+                        >
+                          🌐
                         </Button>
                         <Button
                           variant="destructive"

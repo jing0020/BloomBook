@@ -6,6 +6,7 @@ import { insertProductSchema, insertOrderSchema } from "@shared/schema";
 import { z } from "zod";
 import { sendEmail, generateOrderConfirmationEmail } from "./email";
 import { ObjectStorageService } from "./objectStorage";
+import { translateProduct } from "./translation";
 
 // Object storage service for cloud file uploads
 const objectStorageService = new ObjectStorageService();
@@ -101,7 +102,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
       console.log("Creating product with data:", req.body);
       const productData = insertProductSchema.parse(req.body);
       console.log("Parsed product data:", productData);
-      const product = await storage.createProduct(productData);
+      
+      // Auto-translate to Chinese
+      console.log("Translating product to Chinese...");
+      const chineseTranslations = await translateProduct({
+        name: productData.name,
+        description: productData.description,
+        category: productData.category
+      });
+      
+      // Merge original data with translations
+      const productWithTranslations = {
+        ...productData,
+        ...chineseTranslations
+      };
+      
+      console.log("Product with translations:", productWithTranslations);
+      const product = await storage.createProduct(productWithTranslations);
       res.status(201).json(product);
     } catch (error) {
       console.error("Product creation error:", error);
@@ -115,11 +132,41 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.put("/api/products/:id", async (req, res) => {
     try {
       const updates = insertProductSchema.partial().parse(req.body);
-      const product = await storage.updateProduct(req.params.id, updates);
-      if (!product) {
-        return res.status(404).json({ message: "Product not found" });
+      
+      // If name, description, or category is being updated, auto-translate
+      if (updates.name || updates.description || updates.category) {
+        console.log("Translating updated product fields to Chinese...");
+        
+        // Get current product to preserve unchanged fields
+        const currentProduct = await storage.getProductById(req.params.id);
+        if (!currentProduct) {
+          return res.status(404).json({ message: "Product not found" });
+        }
+        
+        const chineseTranslations = await translateProduct({
+          name: updates.name || currentProduct.name,
+          description: updates.description || currentProduct.description,
+          category: updates.category || currentProduct.category
+        });
+        
+        // Only update Chinese fields if English fields changed
+        const updatesWithTranslations = {
+          ...updates,
+          ...(updates.name && { nameZh: chineseTranslations.nameZh }),
+          ...(updates.description && { descriptionZh: chineseTranslations.descriptionZh }),
+          ...(updates.category && { categoryZh: chineseTranslations.categoryZh })
+        };
+        
+        console.log("Updates with translations:", updatesWithTranslations);
+        const product = await storage.updateProduct(req.params.id, updatesWithTranslations);
+        res.json(product);
+      } else {
+        const product = await storage.updateProduct(req.params.id, updates);
+        if (!product) {
+          return res.status(404).json({ message: "Product not found" });
+        }
+        res.json(product);
       }
-      res.json(product);
     } catch (error) {
       if (error instanceof z.ZodError) {
         return res.status(400).json({ message: "Invalid product data", errors: error.errors });
@@ -137,6 +184,29 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(204).send();
     } catch (error) {
       res.status(500).json({ message: "Failed to delete product" });
+    }
+  });
+
+  // Manual translation endpoint for existing products
+  app.post("/api/products/:id/translate", async (req, res) => {
+    try {
+      const product = await storage.getProductById(req.params.id);
+      if (!product) {
+        return res.status(404).json({ message: "Product not found" });
+      }
+
+      console.log("Manually translating product:", product.name);
+      const chineseTranslations = await translateProduct({
+        name: product.name,
+        description: product.description,
+        category: product.category
+      });
+
+      const updatedProduct = await storage.updateProduct(req.params.id, chineseTranslations);
+      res.json(updatedProduct);
+    } catch (error) {
+      console.error("Translation error:", error);
+      res.status(500).json({ message: "Failed to translate product" });
     }
   });
 
