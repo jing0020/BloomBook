@@ -50,12 +50,9 @@ function AdminContent() {
     resolver: zodResolver(insertProductSchema),
     defaultValues: {
       name: "",
-      nameZh: "",
       description: "",
-      descriptionZh: "",
       price: "0",
       category: "outdoor flowers",
-      categoryZh: "",
       stock: 0,
       images: [],
       coverImageIndex: 0,
@@ -189,12 +186,9 @@ function AdminContent() {
     setCoverImageIndex(product.coverImageIndex || 0);
     form.reset({
       name: product.name,
-      nameZh: product.nameZh || "",
       description: product.description,
-      descriptionZh: product.descriptionZh || "",
       price: product.price,
       category: product.category,
-      categoryZh: product.categoryZh || "",
       stock: product.stock,
       images: product.images,
     });
@@ -206,12 +200,9 @@ function AdminContent() {
     setCoverImageIndex(0);
     form.reset({
       name: "",
-      nameZh: "",
       description: "",
-      descriptionZh: "",
       price: "0",
       category: "outdoor flowers",
-      categoryZh: "",
       stock: 0,
       images: [],
       coverImageIndex: 0,
@@ -412,34 +403,6 @@ function AdminContent() {
                       </FormItem>
                     )}
                   />
-                  
-                  <FormField
-                    control={form.control}
-                    name="nameZh"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>{t.productNameChinese}</FormLabel>
-                        <FormControl>
-                          <Input placeholder="输入产品中文名称 (可选)" {...field} value={field.value || ""} />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  
-                  <FormField
-                    control={form.control}
-                    name="descriptionZh"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>{t.descriptionChinese}</FormLabel>
-                        <FormControl>
-                          <Textarea placeholder="输入产品中文描述 (可选)" {...field} value={field.value || ""} />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
 
                   <div className="grid grid-cols-2 gap-4">
                     <FormField
@@ -496,28 +459,6 @@ function AdminContent() {
                           <SelectContent>
                             <SelectItem value="outdoor flowers">Outdoor Flowers</SelectItem>
                             <SelectItem value="fruit plants">Fruit Plants</SelectItem>
-                          </SelectContent>
-                        </Select>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  
-                  <FormField
-                    control={form.control}
-                    name="categoryZh"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>{t.categoryChinese}</FormLabel>
-                        <Select onValueChange={field.onChange} defaultValue={field.value || ""}>
-                          <FormControl>
-                            <SelectTrigger>
-                              <SelectValue placeholder="选择类别 (可选)" />
-                            </SelectTrigger>
-                          </FormControl>
-                          <SelectContent>
-                            <SelectItem value="户外花卉">户外花卉</SelectItem>
-                            <SelectItem value="果树植物">果树植物</SelectItem>
                           </SelectContent>
                         </Select>
                         <FormMessage />
