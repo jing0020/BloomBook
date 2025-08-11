@@ -4,9 +4,11 @@ import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useLanguage } from "@/lib/language-context";
 import type { Product } from "@shared/schema";
 
 export default function FeaturedProducts() {
+  const { t } = useLanguage();
   const { data: products, isLoading } = useQuery<Product[]>({
     queryKey: ["/api/products"],
   });
@@ -16,7 +18,7 @@ export default function FeaturedProducts() {
       <section id="products" className="py-16 bg-white">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
-            <h3 className="text-3xl font-bold text-gray-800 mb-4">Featured Plants</h3>
+            <h3 className="text-3xl font-bold text-gray-800 mb-4">{t.featuredPlantsTitle}</h3>
             <p className="text-gray-600 text-lg">Our most popular selections</p>
           </div>
           
@@ -41,12 +43,12 @@ export default function FeaturedProducts() {
       <div className="container mx-auto px-4">
         <div className="flex justify-between items-center mb-12">
           <div>
-            <h3 className="text-3xl font-bold text-gray-800 mb-4">Featured Plants</h3>
+            <h3 className="text-3xl font-bold text-gray-800 mb-4">{t.featuredPlantsTitle}</h3>
             <p className="text-gray-600 text-lg">Our most popular selections</p>
           </div>
           <Link href="/plants">
             <Button variant="ghost" className="text-primary font-semibold hover:text-primary/80">
-              View All <ArrowRight className="ml-2 h-4 w-4" />
+              {t.viewAll} <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
           </Link>
         </div>

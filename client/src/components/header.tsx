@@ -3,12 +3,15 @@ import { ShoppingCart, Menu, Leaf } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useCartStore } from "@/lib/cart-store";
 import { useAuth } from "@/hooks/useAuth";
+import { useLanguage } from "@/lib/language-context";
+import { LanguageSwitcher } from "@/components/language-switcher";
 
 export default function Header() {
   const { toggleCart, getTotalItems } = useCartStore();
   const totalItems = getTotalItems();
   const [location] = useLocation();
   const { isAdmin } = useAuth();
+  const { t } = useLanguage();
 
   const handleCategoriesClick = (e: React.MouseEvent) => {
     if (location === '/') {
@@ -32,27 +35,28 @@ export default function Header() {
           
           <nav className="hidden md:flex items-center space-x-8">
             <Link href="/" className="text-gray-700 hover:text-primary transition-colors">
-              Home
+              {t.home}
             </Link>
             <Link href="/plants" className="text-gray-700 hover:text-primary transition-colors">
-              Plants
+              {t.plants}
             </Link>
             <a 
               href="/#categories" 
               className="text-gray-700 hover:text-primary transition-colors"
               onClick={handleCategoriesClick}
             >
-              Categories
+              {t.categories}
             </a>
             <Link href="/orders" className="text-gray-700 hover:text-primary transition-colors">
-              Track Orders
+              {t.trackOrders}
             </Link>
             <a href="#contact" className="text-gray-700 hover:text-primary transition-colors">
-              Contact
+              {t.contact}
             </a>
           </nav>
 
           <div className="flex items-center space-x-4">
+            <LanguageSwitcher />
             <Button 
               variant="ghost" 
               size="sm" 
@@ -69,7 +73,7 @@ export default function Header() {
             {isAdmin && (
               <Link href="/admin">
                 <Button className="bg-primary text-white hover:bg-primary/90">
-                  Admin
+                  {t.admin}
                 </Button>
               </Link>
             )}

@@ -8,11 +8,13 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { Search, Package, Calendar, MapPin, ArrowLeft, Mail } from "lucide-react";
+import { useLanguage } from "@/lib/language-context";
 import type { Order } from "@shared/schema";
 
 export default function OrderLookupPage() {
   const [email, setEmail] = useState("");
   const [searchEmail, setSearchEmail] = useState("");
+  const { t } = useLanguage();
 
   const { data: orders, isLoading, error } = useQuery({
     queryKey: ["/api/orders/lookup", searchEmail],
