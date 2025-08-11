@@ -25,17 +25,20 @@ const orderFormSchema = z.object({
   shippingCity: z.string().optional(),
   shippingState: z.string().optional(),
   shippingZip: z.string().optional(),
-  pickupDate: z.string().min(1, "Date is required"),
-  pickupTime: z.string().min(1, "Time is required"),
+  pickupDate: z.string().optional(),
+  pickupTime: z.string().optional(),
   specialInstructions: z.string().optional(),
 }).refine((data) => {
   if (data.deliveryMethod === "shipping") {
     return data.shippingAddress && data.shippingCity && data.shippingState && data.shippingZip;
   }
+  if (data.deliveryMethod === "pickup") {
+    return data.pickupDate && data.pickupTime;
+  }
   return true;
 }, {
-  message: "Shipping address is required when selecting shipping",
-  path: ["shippingAddress"],
+  message: "Required fields are missing",
+  path: ["deliveryMethod"],
 });
 
 export default function CheckoutModal() {
@@ -98,6 +101,9 @@ export default function CheckoutModal() {
     const shippingFee = data.deliveryMethod === "shipping" ? 30 : 0;
     const orderData: InsertOrder = {
       ...data,
+      // For shipping orders, use placeholder date/time since they're not needed
+      pickupDate: data.pickupDate || new Date().toISOString().split('T')[0],
+      pickupTime: data.pickupTime || "shipping",
       items: items.map(item => ({
         productId: item.product.id,
         productName: item.product.name,
@@ -290,62 +296,62 @@ export default function CheckoutModal() {
                 </div>
               )}
 
-              {/* Date/Time Scheduling */}
-              <div>
-                <h4 className="text-lg font-semibold mb-4">
-                  {deliveryMethod === "pickup" ? "Schedule Pickup" : "Preferred Delivery"}
-                </h4>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <FormField
-                    control={form.control}
-                    name="pickupDate"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>
-                          {deliveryMethod === "pickup" ? "Pickup Date *" : "Preferred Delivery Date *"}
-                        </FormLabel>
-                        <FormControl>
-                          <Input type="date" {...field} min={new Date().toISOString().split('T')[0]} />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  <FormField
-                    control={form.control}
-                    name="pickupTime"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>
-                          {deliveryMethod === "pickup" ? "Preferred Time *" : "Time Window *"}
-                        </FormLabel>
-                        <Select onValueChange={field.onChange} defaultValue={field.value}>
+              {/* Pickup Scheduling - Only show for pickup orders */}
+              {deliveryMethod === "pickup" && (
+                <div>
+                  <h4 className="text-lg font-semibold mb-4">Schedule Pickup</h4>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <FormField
+                      control={form.control}
+                      name="pickupDate"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Pickup Date *</FormLabel>
                           <FormControl>
-                            <SelectTrigger>
-                              <SelectValue placeholder="Select time slot" />
-                            </SelectTrigger>
+                            <Input type="date" {...field} min={new Date().toISOString().split('T')[0]} />
                           </FormControl>
-                          <SelectContent>
-                            <SelectItem value="9:00-10:00">9:00 AM - 10:00 AM</SelectItem>
-                            <SelectItem value="10:00-11:00">10:00 AM - 11:00 AM</SelectItem>
-                            <SelectItem value="11:00-12:00">11:00 AM - 12:00 PM</SelectItem>
-                            <SelectItem value="12:00-13:00">12:00 PM - 1:00 PM</SelectItem>
-                            <SelectItem value="13:00-14:00">1:00 PM - 2:00 PM</SelectItem>
-                            <SelectItem value="14:00-15:00">2:00 PM - 3:00 PM</SelectItem>
-                            <SelectItem value="15:00-16:00">3:00 PM - 4:00 PM</SelectItem>
-                            <SelectItem value="16:00-17:00">4:00 PM - 5:00 PM</SelectItem>
-                          </SelectContent>
-                        </Select>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={form.control}
+                      name="pickupTime"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Preferred Time *</FormLabel>
+                          <Select onValueChange={field.onChange} defaultValue={field.value}>
+                            <FormControl>
+                              <SelectTrigger>
+                                <SelectValue placeholder="Select time slot" />
+                              </SelectTrigger>
+                            </FormControl>
+                            <SelectContent>
+                              <SelectItem value="9:00-10:00">9:00 AM - 10:00 AM</SelectItem>
+                              <SelectItem value="10:00-11:00">10:00 AM - 11:00 AM</SelectItem>
+                              <SelectItem value="11:00-12:00">11:00 AM - 12:00 PM</SelectItem>
+                              <SelectItem value="12:00-13:00">12:00 PM - 1:00 PM</SelectItem>
+                              <SelectItem value="13:00-14:00">1:00 PM - 2:00 PM</SelectItem>
+                              <SelectItem value="14:00-15:00">2:00 PM - 3:00 PM</SelectItem>
+                              <SelectItem value="15:00-16:00">3:00 PM - 4:00 PM</SelectItem>
+                              <SelectItem value="16:00-17:00">4:00 PM - 5:00 PM</SelectItem>
+                            </SelectContent>
+                          </Select>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                  </div>
                 </div>
+              )}
+
+              {/* Special Instructions */}
+              <div>
                 <FormField
                   control={form.control}
                   name="specialInstructions"
                   render={({ field }) => (
-                    <FormItem className="mt-4">
+                    <FormItem>
                       <FormLabel>Special Instructions</FormLabel>
                       <FormControl>
                         <Textarea 

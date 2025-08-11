@@ -62,10 +62,10 @@ export function generateOrderConfirmationEmail(order: any): EmailParams {
       
       <h3>${order.deliveryMethod === "pickup" ? "Pickup Information:" : "Delivery Information:"}</h3>
       <p>
-        <strong>Date:</strong> ${new Date(order.pickupDate).toLocaleDateString()}<br>
-        <strong>Time:</strong> ${order.pickupTime}<br>
         ${order.deliveryMethod === "pickup" 
-          ? "<strong>Location:</strong> Xu's Nursery, Fremont, CA" 
+          ? `<strong>Date:</strong> ${new Date(order.pickupDate).toLocaleDateString()}<br>
+             <strong>Time:</strong> ${order.pickupTime}<br>
+             <strong>Location:</strong> Xu's Nursery, Fremont, CA`
           : `<strong>Shipping Address:</strong><br>
              ${order.shippingAddress}<br>
              ${order.shippingCity}, ${order.shippingState} ${order.shippingZip}<br>
@@ -100,10 +100,10 @@ ${order.items.map((item: any) => `${item.name} - Quantity: ${item.quantity} - $$
 Total: $${order.total}
 
 ${order.deliveryMethod === "pickup" ? "Pickup Information:" : "Delivery Information:"}
-Date: ${new Date(order.pickupDate).toLocaleDateString()}
-Time: ${order.pickupTime}
 ${order.deliveryMethod === "pickup" 
-  ? "Location: Xu's Nursery, Fremont, CA" 
+  ? `Date: ${new Date(order.pickupDate).toLocaleDateString()}
+Time: ${order.pickupTime}
+Location: Xu's Nursery, Fremont, CA`
   : `Shipping Address:
 ${order.shippingAddress}
 ${order.shippingCity}, ${order.shippingState} ${order.shippingZip}
