@@ -97,13 +97,23 @@ export interface Translation {
   addProduct: string;
   editProduct: string;
   productName: string;
+  productNameChinese: string;
   description: string;
+  descriptionChinese: string;
   category: string;
+  categoryChinese: string;
   stockQuantity: string;
   images: string;
   save: string;
   cancel: string;
+  edit: string;
   delete: string;
+  status: string;
+  customer: string;
+  actions: string;
+  viewDetails: string;
+  updateStatus: string;
+  logout: string;
   
   // Common
   loading: string;
@@ -213,13 +223,23 @@ export const translations: Record<Language, Translation> = {
     addProduct: "Add Product",
     editProduct: "Edit Product",
     productName: "Product Name",
+    productNameChinese: "Product Name (Chinese)",
     description: "Description",
+    descriptionChinese: "Description (Chinese)",
     category: "Category",
+    categoryChinese: "Category (Chinese)",
     stockQuantity: "Stock Quantity",
     images: "Images",
     save: "Save",
     cancel: "Cancel",
+    edit: "Edit",
     delete: "Delete",
+    status: "Status",
+    customer: "Customer",
+    actions: "Actions",
+    viewDetails: "View Details",
+    updateStatus: "Update Status",
+    logout: "Logout",
     
     // Common
     loading: "Loading...",
@@ -328,13 +348,23 @@ export const translations: Record<Language, Translation> = {
     addProduct: "添加产品",
     editProduct: "编辑产品",
     productName: "产品名称",
+    productNameChinese: "产品名称（中文）",
     description: "描述",
+    descriptionChinese: "描述（中文）",
     category: "类别",
+    categoryChinese: "类别（中文）",
     stockQuantity: "库存数量",
     images: "图片",
     save: "保存",
     cancel: "取消",
+    edit: "编辑",
     delete: "删除",
+    status: "状态",
+    customer: "客户",
+    actions: "操作",
+    viewDetails: "查看详情",
+    updateStatus: "更新状态",
+    logout: "退出登录",
     
     // Common
     loading: "加载中...",

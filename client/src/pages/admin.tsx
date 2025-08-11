@@ -19,6 +19,8 @@ import type { Product, InsertProduct, Order } from "@shared/schema";
 import { apiRequest } from "@/lib/queryClient";
 import { queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
+import { useLanguage } from "@/lib/language-context";
+import { translations } from "@/lib/translations";
 import OrderDetailsModal from "@/components/order-details-modal";
 import PickupCalendar from "@/components/pickup-calendar";
 import { ObjectUploader } from "@/components/ObjectUploader";
@@ -27,6 +29,8 @@ import { format } from "date-fns";
 function AdminContent() {
   const { toast } = useToast();
   const { user, logout } = useAuth();
+  const { language } = useLanguage();
+  const t = translations[language];
   const [imageUrls, setImageUrls] = useState<string[]>([]);
   const [coverImageIndex, setCoverImageIndex] = useState<number>(0);
 
@@ -318,7 +322,7 @@ function AdminContent() {
                   Back to Store
                 </Button>
               </Link>
-              <h1 className="text-xl font-bold text-gray-800">Admin Panel</h1>
+              <h1 className="text-xl font-bold text-gray-800">{t.adminPanel}</h1>
             </div>
             <div className="flex items-center gap-4">
               <span className="text-sm text-gray-600">
@@ -326,7 +330,7 @@ function AdminContent() {
               </span>
               <Button variant="outline" onClick={logout}>
                 <LogOut className="w-4 h-4 mr-2" />
-                Logout
+                {t.logout}
               </Button>
             </div>
           </div>
@@ -338,15 +342,15 @@ function AdminContent() {
           <TabsList className="grid w-full grid-cols-3">
             <TabsTrigger value="products" className="flex items-center gap-2">
               <Package className="h-4 w-4" />
-              Products
+              {t.products}
             </TabsTrigger>
             <TabsTrigger value="orders" className="flex items-center gap-2">
               <ShoppingBag className="h-4 w-4" />
-              Orders
+              {t.orders}
             </TabsTrigger>
             <TabsTrigger value="calendar" className="flex items-center gap-2">
               <Calendar className="h-4 w-4" />
-              Calendar
+              {t.calendar}
             </TabsTrigger>
           </TabsList>
           
