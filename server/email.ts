@@ -66,7 +66,10 @@ export function generateOrderConfirmationEmail(order: any): EmailParams {
         <strong>Time:</strong> ${order.pickupTime}<br>
         ${order.deliveryMethod === "pickup" 
           ? "<strong>Location:</strong> Xu's Nursery, Fremont, CA" 
-          : "<strong>Delivery:</strong> We'll ship your plants within 2-3 business days"
+          : `<strong>Shipping Address:</strong><br>
+             ${order.shippingAddress}<br>
+             ${order.shippingCity}, ${order.shippingState} ${order.shippingZip}<br>
+             <em>We'll ship your plants within 2-3 business days</em>`
         }
       </p>
       
@@ -101,7 +104,10 @@ Date: ${new Date(order.pickupDate).toLocaleDateString()}
 Time: ${order.pickupTime}
 ${order.deliveryMethod === "pickup" 
   ? "Location: Xu's Nursery, Fremont, CA" 
-  : "Delivery: We'll ship your plants within 2-3 business days"
+  : `Shipping Address:
+${order.shippingAddress}
+${order.shippingCity}, ${order.shippingState} ${order.shippingZip}
+We'll ship your plants within 2-3 business days`
 }
 
 ${order.notes ? `Special Instructions: ${order.notes}` : ''}

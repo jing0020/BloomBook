@@ -21,9 +21,21 @@ const orderFormSchema = z.object({
   customerEmail: z.string().email("Valid email is required"),
   customerPhone: z.string().min(1, "Phone number is required"),
   deliveryMethod: z.enum(["pickup", "shipping"]),
+  shippingAddress: z.string().optional(),
+  shippingCity: z.string().optional(),
+  shippingState: z.string().optional(),
+  shippingZip: z.string().optional(),
   pickupDate: z.string().min(1, "Date is required"),
   pickupTime: z.string().min(1, "Time is required"),
   specialInstructions: z.string().optional(),
+}).refine((data) => {
+  if (data.deliveryMethod === "shipping") {
+    return data.shippingAddress && data.shippingCity && data.shippingState && data.shippingZip;
+  }
+  return true;
+}, {
+  message: "Shipping address is required when selecting shipping",
+  path: ["shippingAddress"],
 });
 
 export default function CheckoutModal() {
@@ -38,6 +50,10 @@ export default function CheckoutModal() {
       customerEmail: "",
       customerPhone: "",
       deliveryMethod: "pickup",
+      shippingAddress: "",
+      shippingCity: "",
+      shippingState: "",
+      shippingZip: "",
       pickupDate: "",
       pickupTime: "",
       specialInstructions: "",
@@ -210,6 +226,69 @@ export default function CheckoutModal() {
                   )}
                 />
               </div>
+
+              {/* Shipping Address - Only show when shipping is selected */}
+              {deliveryMethod === "shipping" && (
+                <div>
+                  <h4 className="text-lg font-semibold mb-4">Shipping Address</h4>
+                  <div className="space-y-4">
+                    <FormField
+                      control={form.control}
+                      name="shippingAddress"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Street Address *</FormLabel>
+                          <FormControl>
+                            <Input placeholder="123 Main Street" {...field} />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                      <FormField
+                        control={form.control}
+                        name="shippingCity"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>City *</FormLabel>
+                            <FormControl>
+                              <Input placeholder="City" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      <FormField
+                        control={form.control}
+                        name="shippingState"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>State *</FormLabel>
+                            <FormControl>
+                              <Input placeholder="CA" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      <FormField
+                        control={form.control}
+                        name="shippingZip"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>ZIP Code *</FormLabel>
+                            <FormControl>
+                              <Input placeholder="12345" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                    </div>
+                  </div>
+                </div>
+              )}
 
               {/* Date/Time Scheduling */}
               <div>
