@@ -157,7 +157,23 @@ Preferred communication style: Simple, everyday language.
 
 The application is designed to be easily deployable on Replit with automatic environment detection and appropriate fallbacks for development scenarios.
 
-## Recent Changes (August 10, 2025)
+## Recent Changes (August 11, 2025)
+
+### Order Tracking System Implementation
+- **Customer Order Lookup**: Created `/orders` page allowing customers to search their order history by email
+- **Email-Based Search**: Implemented secure order lookup using customer email addresses
+- **Navigation Integration**: Added "Track Orders" link to main navigation header
+- **Order Display**: Comprehensive order cards showing status, delivery details, items, and pricing
+- **Delivery Method Support**: Orders display appropriate information for pickup (date/time/location) or shipping (address/timeline)
+- **Database Integration**: Added `getOrdersByEmail` method to storage layer for efficient order retrieval
+
+### Shipping & Pickup Order Management (August 10, 2025)
+- **Dual Delivery Methods**: Complete implementation of pickup and shipping options in checkout
+- **Dynamic Form Validation**: Pickup orders require date/time, shipping orders require address fields
+- **Admin Panel Updates**: Order management now shows delivery-method-specific information
+- **Email Template Enhancement**: Confirmation emails tailored to delivery method (pickup vs shipping)
+- **Pricing Integration**: $30 shipping fee automatically calculated and displayed
+- **Order Details Modal**: Updated to show appropriate delivery information based on method
 
 ### Multi-Image Upload System & Visual Improvements
 - **Multiple File Upload**: Enhanced image uploader to support up to 5 images at once
