@@ -42,10 +42,31 @@ export const orders = pgTable("orders", {
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
+// Helper function to validate English text
+const isValidEnglish = (text: string): boolean => {
+  // Remove whitespace and check if empty
+  const trimmed = text.trim();
+  if (!trimmed) return false;
+  
+  // Check for basic English characters (letters, numbers, common punctuation)
+  const englishPattern = /^[a-zA-Z0-9\s.,!?'"-;:()\[\]{}\/&%$#@+=<>*~`^_|\\]+$/;
+  
+  // Must contain at least some English letters
+  const hasEnglishLetters = /[a-zA-Z]/.test(trimmed);
+  
+  return englishPattern.test(trimmed) && hasEnglishLetters;
+};
+
 export const insertProductSchema = createInsertSchema(products).omit({
   id: true,
   createdAt: true,
 }).extend({
+  name: z.string()
+    .min(1, "Product name is required")
+    .refine((val) => isValidEnglish(val), "Product name must contain valid English text"),
+  description: z.string()
+    .min(1, "Description is required")
+    .refine((val) => isValidEnglish(val), "Description must contain valid English text"),
   category: z.string().min(1, "Category is required"),
   price: z.string().min(1, "Price is required").refine((val) => !isNaN(Number(val)), "Price must be a valid number"),
 });
