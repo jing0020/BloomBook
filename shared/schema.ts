@@ -6,9 +6,12 @@ import { z } from "zod";
 export const products = pgTable("products", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   name: text("name").notNull(),
+  nameZh: text("name_zh"),
   description: text("description").notNull(),
+  descriptionZh: text("description_zh"),
   price: decimal("price", { precision: 10, scale: 2 }).notNull(),
   category: text("category").notNull(),
+  categoryZh: text("category_zh"),
   stock: integer("stock").notNull().default(0),
   images: jsonb("images").$type<string[]>().notNull().default([]),
   coverImageIndex: integer("cover_image_index").notNull().default(0),

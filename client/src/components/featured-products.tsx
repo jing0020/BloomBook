@@ -5,13 +5,16 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useLanguage } from "@/lib/language-context";
+import { getLocalizedProducts } from "@/lib/product-utils";
 import type { Product } from "@shared/schema";
 
 export default function FeaturedProducts() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const { data: products, isLoading } = useQuery<Product[]>({
     queryKey: ["/api/products"],
   });
+
+  const localizedProducts = products ? getLocalizedProducts(products, language) : [];
 
   if (isLoading) {
     return (
@@ -54,7 +57,7 @@ export default function FeaturedProducts() {
         </div>
         
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {products?.slice(0, 4).map((product) => (
+          {localizedProducts?.slice(0, 4).map((product) => (
             <Link key={product.id} href={`/product/${product.id}`}>
               <div className="group cursor-pointer h-full">
                 <Card className="overflow-hidden hover:shadow-xl transition-shadow h-full flex flex-col">

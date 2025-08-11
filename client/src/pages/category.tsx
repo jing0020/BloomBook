@@ -8,6 +8,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import type { Product } from "@shared/schema";
 import { useCartStore } from "@/lib/cart-store";
 import { useToast } from "@/hooks/use-toast";
+import { useLanguage } from "@/lib/language-context";
+import { getLocalizedProducts } from "@/lib/product-utils";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
 import ShoppingCartComponent from "@/components/shopping-cart";
@@ -17,6 +19,7 @@ export default function CategoryPage() {
   const [location] = useLocation();
   const { toast } = useToast();
   const { addItem } = useCartStore();
+  const { language } = useLanguage();
   
   // Extract category from URL path like /category/indoor
   const category = location.split('/')[2];
@@ -33,6 +36,8 @@ export default function CategoryPage() {
       return response.json();
     },
   });
+
+  const localizedProducts = products ? getLocalizedProducts(products, language) : [];
 
   const handleAddToCart = (product: Product) => {
     addItem(product, 1);
@@ -125,7 +130,7 @@ export default function CategoryPage() {
             </div>
           ) : products && products.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-              {products.map((product) => (
+              {localizedProducts.map((product) => (
                 <Link key={product.id} href={`/product/${product.id}`}>
                   <div className="group cursor-pointer">
                     <Card className="overflow-hidden hover:shadow-xl transition-shadow">
