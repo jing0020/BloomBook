@@ -630,7 +630,16 @@ function AdminContent() {
                           <div className="text-sm text-gray-600 space-y-1">
                             <p>Email: {order.customerEmail}</p>
                             <p>Phone: {order.customerPhone}</p>
-                            <p>Pickup: {format(new Date(order.pickupDate), "MMM dd, yyyy")} at {order.pickupTime}</p>
+                            {order.deliveryMethod === "pickup" ? (
+                              <p>Pickup: {format(new Date(order.pickupDate), "MMM dd, yyyy")} at {order.pickupTime}</p>
+                            ) : (
+                              <div>
+                                <p>Delivery: Shipping</p>
+                                <p className="text-xs text-gray-500 pl-2">
+                                  {order.shippingAddress}, {order.shippingCity}, {order.shippingState} {order.shippingZip}
+                                </p>
+                              </div>
+                            )}
                             <p className="font-medium">Total: ${order.total}</p>
                           </div>
                         </div>

@@ -12,7 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Eye, Calendar, User, Phone, Mail, MapPin, Package } from "lucide-react";
+import { Eye, Calendar, User, Phone, Mail, MapPin, Package, Truck } from "lucide-react";
 import type { Order } from "@shared/schema";
 import { apiRequest } from "@/lib/queryClient";
 import { queryClient } from "@/lib/queryClient";
@@ -89,7 +89,7 @@ export default function OrderDetailsModal({ order }: OrderDetailsModalProps) {
               <SelectContent>
                 <SelectItem value="pending">Pending</SelectItem>
                 <SelectItem value="confirmed">Confirmed</SelectItem>
-                <SelectItem value="ready">Ready for Pickup</SelectItem>
+                <SelectItem value="ready">{order.deliveryMethod === "pickup" ? "Ready for Pickup" : "Ready for Shipping"}</SelectItem>
                 <SelectItem value="completed">Completed</SelectItem>
                 <SelectItem value="cancelled">Cancelled</SelectItem>
               </SelectContent>
@@ -129,25 +129,58 @@ export default function OrderDetailsModal({ order }: OrderDetailsModalProps) {
             </CardContent>
           </Card>
 
-          {/* Pickup Information */}
+          {/* Delivery Information */}
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <Calendar className="h-4 w-4" />
-                Pickup Schedule
+                {order.deliveryMethod === "pickup" ? (
+                  <>
+                    <Calendar className="h-4 w-4" />
+                    Pickup Schedule
+                  </>
+                ) : (
+                  <>
+                    <MapPin className="h-4 w-4" />
+                    Shipping Details
+                  </>
+                )}
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="space-y-2">
-                <div className="flex items-center gap-2">
-                  <span className="font-medium">Date:</span>
-                  <span>{format(new Date(order.pickupDate), "MMMM dd, yyyy")}</span>
+              {order.deliveryMethod === "pickup" ? (
+                <div className="space-y-2">
+                  <div className="flex items-center gap-2">
+                    <span className="font-medium">Date:</span>
+                    <span>{format(new Date(order.pickupDate), "MMMM dd, yyyy")}</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="font-medium">Time:</span>
+                    <span>{order.pickupTime}</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="font-medium">Location:</span>
+                    <span>Xu's Nursery, Fremont, CA</span>
+                  </div>
                 </div>
-                <div className="flex items-center gap-2">
-                  <span className="font-medium">Time:</span>
-                  <span>{order.pickupTime}</span>
+              ) : (
+                <div className="space-y-2">
+                  <div className="flex items-start gap-2">
+                    <span className="font-medium">Shipping Address:</span>
+                    <div>
+                      <div>{order.shippingAddress}</div>
+                      <div>{order.shippingCity}, {order.shippingState} {order.shippingZip}</div>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="font-medium">Delivery:</span>
+                    <span className="text-blue-600">Ships within 2-3 business days</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="font-medium">Shipping Fee:</span>
+                    <span>$30.00</span>
+                  </div>
                 </div>
-              </div>
+              )}
             </CardContent>
           </Card>
 
