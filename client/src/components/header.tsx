@@ -44,6 +44,9 @@ export default function Header() {
             >
               Categories
             </a>
+            <Link href="/orders" className="text-gray-700 hover:text-primary transition-colors">
+              Track Orders
+            </Link>
             <a href="#contact" className="text-gray-700 hover:text-primary transition-colors">
               Contact
             </a>

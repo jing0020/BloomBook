@@ -10,6 +10,7 @@ import CategoryPage from "@/pages/category";
 import AllPlantsPage from "@/pages/all-plants";
 import ProductDetailPage from "@/pages/product-detail";
 import About from "@/pages/about";
+import OrderLookupPage from "@/pages/order-lookup";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -22,6 +23,7 @@ function Router() {
       <Route path="/plants" component={AllPlantsPage} />
       <Route path="/product/:id" component={ProductDetailPage} />
       <Route path="/about" component={About} />
+      <Route path="/orders" component={OrderLookupPage} />
       <Route component={NotFound} />
     </Switch>
   );

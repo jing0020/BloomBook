@@ -17,6 +17,7 @@ export interface IStorage {
   // Orders
   getOrders(): Promise<Order[]>;
   getOrderById(id: string): Promise<Order | undefined>;
+  getOrdersByEmail(email: string): Promise<Order[]>;
   createOrder(order: InsertOrder): Promise<Order>;
   updateOrderStatus(id: string, status: string): Promise<Order | undefined>;
 }
@@ -174,6 +175,12 @@ export class MemStorage implements IStorage {
     return this.orders.get(id);
   }
 
+  async getOrdersByEmail(email: string): Promise<Order[]> {
+    return Array.from(this.orders.values())
+      .filter(order => order.customerEmail.toLowerCase() === email.toLowerCase())
+      .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+  }
+
   async createOrder(insertOrder: InsertOrder): Promise<Order> {
     const id = randomUUID();
     const order: Order = {
@@ -183,6 +190,7 @@ export class MemStorage implements IStorage {
       createdAt: new Date(),
       specialInstructions: insertOrder.specialInstructions || null,
       items: insertOrder.items as Order['items'],
+      deliveryMethod: insertOrder.deliveryMethod || "pickup",
     };
     this.orders.set(id, order);
     
@@ -272,6 +280,13 @@ export class DatabaseStorage implements IStorage {
   async getOrderById(id: string): Promise<Order | undefined> {
     const [order] = await db.select().from(orders).where(eq(orders.id, id));
     return order || undefined;
+  }
+
+  async getOrdersByEmail(email: string): Promise<Order[]> {
+    const result = await db.select().from(orders)
+      .where(eq(orders.customerEmail, email.toLowerCase()))
+      .orderBy(orders.createdAt);
+    return result;
   }
 
   async createOrder(insertOrder: InsertOrder): Promise<Order> {

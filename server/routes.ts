@@ -150,6 +150,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Get orders by email (for customer lookup)
+  app.get("/api/orders/lookup", async (req, res) => {
+    try {
+      const { email } = req.query;
+      
+      if (!email || typeof email !== 'string') {
+        return res.status(400).json({ message: "Email parameter is required" });
+      }
+      
+      const orders = await storage.getOrdersByEmail(email.toLowerCase());
+      res.json(orders);
+    } catch (error) {
+      console.error("Error fetching orders by email:", error);
+      res.status(500).json({ message: "Failed to fetch orders" });
+    }
+  });
+
   app.get("/api/orders/:id", async (req, res) => {
     try {
       const order = await storage.getOrderById(req.params.id);
