@@ -16,6 +16,13 @@ export default function OrderLookupPage() {
 
   const { data: orders, isLoading, error } = useQuery({
     queryKey: ["/api/orders/lookup", searchEmail],
+    queryFn: async () => {
+      const response = await fetch(`/api/orders/lookup?email=${encodeURIComponent(searchEmail)}`);
+      if (!response.ok) {
+        throw new Error('Failed to fetch orders');
+      }
+      return response.json();
+    },
     enabled: !!searchEmail,
   });
 
