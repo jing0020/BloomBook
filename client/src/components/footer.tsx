@@ -12,7 +12,7 @@ export default function Footer() {
               <h3 className="text-xl font-bold">Xu's Nursery</h3>
             </div>
             <p className="text-gray-300 mb-4">
-              Your local nursery providing premium plants and expert gardening advice since 1985.
+              Seasoned garden enthusiasts bringing you beautiful outdoor flowers and fresh fruit plants in Fremont.
             </p>
             <div className="flex space-x-4">
               <a href="https://www.prod.facebook.com/profile.php?id=61553061830205&mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:text-primary transition-colors">
