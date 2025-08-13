@@ -21,7 +21,7 @@ Preferred communication style: Simple, everyday language.
     - **Product Display**: Featured products, product cards with add-to-cart, category filtering.
     - **Shopping Cart**: Sliding panel with quantity management and persistence.
     - **Checkout**: Modal-based form with customer info, pickup/shipping scheduling, order validation.
-    - **Admin Panel**: Tabbed interface (Products, Orders, Calendar); product CRUD, comprehensive order management, visual pickup calendar, real-time updates.
+    - **Admin Panel**: Tabbed interface (Products, Orders, Calendar); product CRUD, comprehensive order management with cancel functionality, visual pickup calendar (excludes cancelled orders), real-time updates.
     - **Order Tracking**: Dedicated customer page for order lookup by email.
 
 ### Backend Architecture

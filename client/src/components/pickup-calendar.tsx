@@ -29,18 +29,20 @@ export default function PickupCalendar() {
   const calendarEnd = endOfWeek(monthEnd);
   const calendarDays = eachDayOfInterval({ start: calendarStart, end: calendarEnd });
 
-  // Group orders by pickup date
+  // Group orders by pickup date (excluding cancelled orders)
   const ordersByDate = useMemo(() => {
     if (!orders) return {};
     
     const grouped: { [key: string]: Order[] } = {};
-    orders.forEach(order => {
-      const dateKey = format(new Date(order.pickupDate), 'yyyy-MM-dd');
-      if (!grouped[dateKey]) {
-        grouped[dateKey] = [];
-      }
-      grouped[dateKey].push(order);
-    });
+    orders
+      .filter(order => order.status !== 'cancelled') // Exclude cancelled orders
+      .forEach(order => {
+        const dateKey = format(new Date(order.pickupDate), 'yyyy-MM-dd');
+        if (!grouped[dateKey]) {
+          grouped[dateKey] = [];
+        }
+        grouped[dateKey].push(order);
+      });
     return grouped;
   }, [orders]);
 
