@@ -73,6 +73,20 @@ export const insertProductSchema = createInsertSchema(products).omit({
   price: z.string().min(1, "Price is required").refine((val) => !isNaN(Number(val)), "Price must be a valid number"),
 });
 
+// Separate schema for updates that allows optional fields without strict validation
+export const updateProductSchema = z.object({
+  name: z.string().optional().refine((val) => !val || isValidEnglish(val), "Product name must contain valid English text"),
+  nameZh: z.string().optional(),
+  description: z.string().optional().refine((val) => !val || isValidEnglish(val), "Description must contain valid English text"),
+  descriptionZh: z.string().optional(),
+  category: z.string().optional(),
+  categoryZh: z.string().optional(),
+  price: z.string().optional().refine((val) => !val || !isNaN(Number(val)), "Price must be a valid number"),
+  stock: z.number().optional(),
+  images: z.array(z.string()).optional(),
+  coverImageIndex: z.number().optional(),
+});
+
 export const insertOrderSchema = createInsertSchema(orders).omit({
   id: true,
   createdAt: true,

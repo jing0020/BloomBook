@@ -2,7 +2,7 @@ import type { Express } from "express";
 import express from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertProductSchema, insertOrderSchema } from "@shared/schema";
+import { insertProductSchema, updateProductSchema, insertOrderSchema } from "@shared/schema";
 import { z } from "zod";
 import { sendEmail, generateOrderConfirmationEmail } from "./email";
 import { ObjectStorageService } from "./objectStorage";
@@ -131,7 +131,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.put("/api/products/:id", async (req, res) => {
     try {
-      const updates = insertProductSchema.partial().parse(req.body);
+      const updates = updateProductSchema.parse(req.body);
       
       // If name, description, or category is being updated, auto-translate
       if (updates.name || updates.description || updates.category) {
@@ -168,7 +168,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
         res.json(product);
       }
     } catch (error) {
+      console.error("Product update error:", error);
       if (error instanceof z.ZodError) {
+        console.error("Validation errors:", error.errors);
         return res.status(400).json({ message: "Invalid product data", errors: error.errors });
       }
       res.status(500).json({ message: "Failed to update product" });
