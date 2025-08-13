@@ -3,7 +3,7 @@ import { useQuery, useMutation } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Link } from "wouter";
-import { ArrowLeft, Upload, Trash2, Edit, Calendar, Package, ShoppingBag, LogOut } from "lucide-react";
+import { ArrowLeft, Upload, Trash2, Edit, Calendar, Package, ShoppingBag, LogOut, X } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import ProtectedRoute from "@/components/protected-route";
 import { Button } from "@/components/ui/button";
@@ -169,7 +169,34 @@ function AdminContent() {
     },
   });
 
+  const cancelOrderMutation = useMutation({
+    mutationFn: async (orderId: string) => {
+      const response = await apiRequest("PATCH", `/api/orders/${orderId}/status`, {
+        status: "cancelled"
+      });
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/orders"] });
+      toast({
+        title: "Success",
+        description: "Order cancelled successfully!",
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Error",
+        description: "Failed to cancel order",
+        variant: "destructive",
+      });
+    },
+  });
 
+  const handleCancelOrder = (orderId: string) => {
+    if (confirm("Are you sure you want to cancel this order? This action cannot be undone.")) {
+      cancelOrderMutation.mutate(orderId);
+    }
+  };
 
   const onSubmit = (data: InsertProduct) => {
     // Validate and convert price to decimal string
@@ -655,6 +682,7 @@ function AdminContent() {
                               order.status === 'confirmed' ? 'bg-blue-100 text-blue-800' :
                               order.status === 'ready' ? 'bg-purple-100 text-purple-800' :
                               order.status === 'completed' ? 'bg-green-100 text-green-800' :
+                              order.status === 'cancelled' ? 'bg-gray-100 text-gray-800' :
                               'bg-red-100 text-red-800'
                             }`}>
                               {order.status.charAt(0).toUpperCase() + order.status.slice(1)}
@@ -678,6 +706,18 @@ function AdminContent() {
                         </div>
                         <div className="flex items-center gap-2">
                           <OrderDetailsModal order={order} />
+                          {order.status !== 'cancelled' && order.status !== 'completed' && (
+                            <Button
+                              variant="destructive"
+                              size="sm"
+                              onClick={() => handleCancelOrder(order.id)}
+                              disabled={cancelOrderMutation.isPending}
+                              data-testid={`button-cancel-order-${order.id}`}
+                            >
+                              <X className="h-4 w-4 mr-1" />
+                              Cancel
+                            </Button>
+                          )}
                         </div>
                       </div>
                     ))}
