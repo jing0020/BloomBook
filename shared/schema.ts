@@ -48,13 +48,15 @@ const isValidEnglish = (text: string): boolean => {
   const trimmed = text.trim();
   if (!trimmed) return false;
   
-  // Check for basic English characters (letters, numbers, common punctuation)
-  const englishPattern = /^[a-zA-Z0-9\s.,!?'"-;:()\[\]{}\/&%$#@+=<>*~`^_|\\]+$/;
-  
   // Must contain at least some English letters
   const hasEnglishLetters = /[a-zA-Z]/.test(trimmed);
   
-  return englishPattern.test(trimmed) && hasEnglishLetters;
+  // Check if it's mostly non-Chinese characters (allowing some special chars)
+  const chinesePattern = /[\u4e00-\u9fff]/;
+  const hasChinese = chinesePattern.test(trimmed);
+  
+  // Accept if it has English letters and isn't primarily Chinese text
+  return hasEnglishLetters && !hasChinese;
 };
 
 export const insertProductSchema = createInsertSchema(products).omit({
